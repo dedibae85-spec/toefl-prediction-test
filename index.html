@@ -55,10 +55,10 @@
     <!-- Tab Switcher -->
     <div class="grid grid-cols-2 bg-white p-1.5 rounded-xl shadow-sm border border-slate-200 mb-6">
       <button id="tabBtnReg" onclick="switchPortalTab('register')" class="py-3 px-4 rounded-lg text-sm font-bold transition bg-[#0F1E3D] text-white shadow">
-1. Pendaftaran Peserta Baru
+        1. Pendaftaran Peserta Baru
       </button>
       <button id="tabBtnExam" onclick="switchPortalTab('exam')" class="py-3 px-4 rounded-lg text-sm font-bold transition text-slate-600 hover:text-slate-900">
-2. Masuk Ruang Ujian (Full Test)
+        2. Masuk Ruang Ujian (Full Test)
       </button>
     </div>
 
@@ -93,15 +93,15 @@
 
         <!-- Grid 3 Pilar Legalitas -->
         <div class="grid sm:grid-cols-3 gap-2.5">
-          <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs">
+          <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-xs">
             <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">SK Kemenkumham RI</p>
             <p class="text-xs font-extrabold text-[#0F1E3D] mt-0.5 font-mono">AHU-0017102.AH.01.07 2017</p>
           </div>
-          <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs">
+          <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-xs">
             <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Izin Dinas Pendidikan (NPSN)</p>
             <p class="text-xs font-extrabold text-[#0F1E3D] mt-0.5 font-mono">K5668905</p>
           </div>
-          <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-2xs">
+          <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-xs">
             <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Legalitas Akta Notaris</p>
             <p class="text-xs font-extrabold text-[#0F1E3D] mt-0.5 font-mono">Nomor 164</p>
           </div>
@@ -346,11 +346,21 @@
     let currentSection = 1; // 1 = Listening, 2 = Structure, 3 = Reading
     let timerInterval = null;
     let remainingSeconds = 0;
+    let isExamInProgress = false;
+    let lastExamPayload = null;
 
     // Menyimpan jawaban peserta: { listening: {1: 'A'}, structure: {...}, reading: {...} }
     const userAnswers = { listening: {}, structure: {}, reading: {} };
     // Melacak audio yang sudah diputar
     const playedAudios = {};
+
+    // Peringatan jika peserta mencoba me-refresh/menutup halaman saat ujian aktif
+    window.addEventListener("beforeunload", (e) => {
+      if (isExamInProgress) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
 
     // Inisialisasi data jadwal & pengaturan saat halaman dimuat
     document.addEventListener("DOMContentLoaded", () => {
@@ -409,25 +419,49 @@
         : "py-3 px-4 rounded-lg text-sm font-bold transition text-slate-600 hover:text-slate-900";
     }
 
+    function copyTextWithFeedback(text, btn) {
+      const orig = btn.textContent;
+      const done = () => {
+        btn.textContent = "Tersalin ✓";
+        setTimeout(() => (btn.textContent = orig), 2000);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => {
+          fallbackCopy(text);
+          done();
+        });
+      } else {
+        fallbackCopy(text);
+        done();
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+
     function copyRekening(btn) {
       const noRek = document.getElementById("displayNoRek").textContent.trim();
-      navigator.clipboard.writeText(noRek);
-      const orig = btn.textContent;
-      btn.textContent = "Tersalin ✓";
-      setTimeout(() => (btn.textContent = orig), 2000);
+      copyTextWithFeedback(noRek, btn);
     }
 
     function copyToken(btn) {
       const tokenText = document.getElementById("successRegNo").textContent.trim();
-      navigator.clipboard.writeText(tokenText);
-      const orig = btn.textContent;
-      btn.textContent = "Tersalin ✓";
-      setTimeout(() => (btn.textContent = orig), 2000);
+      copyTextWithFeedback(tokenText, btn);
     }
 
     async function handleRegisterSubmit(e) {
       e.preventDefault();
       const btn = document.getElementById("btnSubmitReg");
+      document.getElementById("regSuccessBox").classList.add("hidden");
       btn.disabled = true;
       btn.textContent = "Memproses Pendaftaran...";
 
@@ -477,6 +511,11 @@
       try {
         const res = await callApi({ action: "verifyToken", regNo });
         if (res.success) {
+          if (typeof TOEFL_EXAM_DATA === "undefined" || typeof calculateTOEFLScores !== "function") {
+            errBox.textContent = "File bank soal (questions.js) gagal dimuat. Silakan muat ulang (refresh) halaman ini lalu coba lagi.";
+            errBox.classList.remove("hidden");
+            return;
+          }
           activeParticipant = res.participant;
           startExamSession();
         } else {
@@ -496,6 +535,7 @@
     // MESIN UJIAN TOEFL PBT (LISTENING -> STRUCTURE -> READING)
     // =========================================================
     function startExamSession() {
+      isExamInProgress = true;
       document.getElementById("portalView").classList.add("hidden");
       document.getElementById("backToPortfolioLink").classList.add("hidden");
       document.getElementById("examHeaderStatus").classList.remove("hidden");
@@ -674,6 +714,14 @@
     }
 
     function handleAudioPlay(blockId) {
+      const player = document.getElementById(`player-${blockId}`);
+      if (playedAudios[blockId]) {
+        if (player) {
+          player.pause();
+          player.currentTime = 0;
+        }
+        return;
+      }
       const statusEl = document.getElementById(`status-${blockId}`);
       if (statusEl) {
         statusEl.textContent = "Sedang Diputar...";
@@ -739,6 +787,7 @@
     }
 
     async function finishAndGradeExam() {
+      isExamInProgress = false;
       clearInterval(timerInterval);
       document.getElementById("examRoomView").classList.add("hidden");
       document.getElementById("examHeaderStatus").classList.add("hidden");
@@ -789,26 +838,43 @@
       const waUrl = `https://api.whatsapp.com/send?phone=6285255889883&text=${encodeURIComponent(waMessage)}`;
       document.getElementById("btnCertConfirmWa").href = waUrl;
 
-      // Kirim hasil ke Google Sheets
+      lastExamPayload = {
+        regNo: activeParticipant.regNo,
+        listeningScore: scores.listening,
+        structureScore: scores.structure,
+        readingScore: scores.reading,
+        totalScore: scores.total
+      };
+
+      await sendExamResultToServer();
+    }
+
+    async function sendExamResultToServer() {
+      if (!lastExamPayload) return;
       const statusBox = document.getElementById("saveScoreStatus");
+      statusBox.className = "text-xs text-center p-3 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 font-medium";
+      statusBox.textContent = "Menyimpan hasil ujian ke database Universal London English School...";
+
       try {
         const res = await callApi({
           action: "submitExam",
-          data: {
-            regNo: activeParticipant.regNo,
-            listeningScore: scores.listening,
-            structureScore: scores.structure,
-            readingScore: scores.reading,
-            totalScore: scores.total
-          }
+          data: lastExamPayload
         });
         if (res.success) {
+          statusBox.className = "text-xs text-center p-3 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium";
           statusBox.textContent = "✓ Skor dan status kehadiran Anda telah resmi tersimpan di database Universal London English School (ULES).";
         } else {
-          statusBox.textContent = "Peringatan penyimpanan otomatis: " + res.message;
+          statusBox.className = "text-xs text-center p-3 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 font-medium";
+          statusBox.textContent = "Peringatan penyimpanan otomatis: " + (res.message || "Gagal menyimpan.");
         }
       } catch (err) {
-        statusBox.textContent = "Koneksi terputus saat menyimpan otomatis. Harap screenshot halaman ini sebagai bukti skor Anda ke Admin ULES.";
+        statusBox.className = "text-xs text-center p-3 rounded-lg bg-red-50 text-red-800 border border-red-200 font-medium space-y-2";
+        statusBox.innerHTML = `
+          <p>Koneksi terputus saat menyimpan otomatis. Harap screenshot halaman ini atau klik tombol di bawah untuk mengirim ulang:</p>
+          <button type="button" onclick="sendExamResultToServer()" class="px-4 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-lg transition">
+            Coba Kirim Ulang Skor
+          </button>
+        `;
       }
     }
   </script>
