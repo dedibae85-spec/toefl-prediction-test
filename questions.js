@@ -191,59 +191,62 @@ const TOEFL_EXAM_DATA = {
   // ==========================================================================
   // SECTION 3: READING COMPREHENSION (50 QUESTIONS — 55 MINUTES)
   // ==========================================================================
-  reading: {
+    reading: {
     title: "Section 3: Reading Comprehension",
-    directions: "In this section you will read several passages. Each one is followed by a number of questions about it. Choose the one best answer (A), (B), (C), or (D) to each question based on what is stated or implied in that passage.",
+    directions: "In this section you will read several passages. Each one is followed by a number of questions about it. Numbers in brackets such as [5] indicate line numbers referenced in the questions. Choose the one best answer (A), (B), (C), or (D) to each question based on what is stated or implied in that passage.",
     durationMinutes: 55,
-    passages: [
-      {
-        id: "passage_1",
-        title: "Passage 1 (Questions 1–11) — The Life Cycle of the Sun",
-        lines: [
-          "The Sun today is a yellow dwarf star. It is fueled by thermonuclear reactions near its center that convert hydrogen to helium. The Sun has existed in its present state for about 4 billion, 600 million years and is thousands of times larger than the Earth.",
-          "By studying other stars, astronomers can predict what the rest of the Sun's life will be like. About 5 billion years from now, the core of the Sun will shrink and become hotter. The surface temperature will fall. The higher temperature of the center will increase the rate of thermonuclear reactions. The outer regions of the Sun will expand approximately 35 million miles, about the distance to Mercury, which is the closest planet to the Sun. The Sun will then be a red giant star. Temperatures on the Earth will become too hot for life to exist.",
-          "Once the Sun has used up its thermonuclear energy as a red giant, it will begin to shrink. After it shrinks to the size of the Earth, it will become a white dwarf star. The Sun may throw off huge amounts of gases in violent eruptions called nova explosions as it changes from a red giant to a white dwarf.",
-          "After billions of years as a white dwarf, the Sun will have used up all its fuel and will have lost its heat. Such a star is called a black dwarf. After the Sun has become a black dwarf, the Earth will be dark and cold. If any atmosphere remains there, it will have frozen onto the Earth's surface."
-        ]
-      },
-      {
-        id: "passage_2",
-        title: "Passage 2 (Questions 12–23) — The Erie Canal",
-        lines: [
-          "It is said that George Washington was one of the first to realize how important the building of canals would be to the nation's development. In fact, before he became President, he headed the first company in the United States to build a canal which was to connect the Ohio and Potomac rivers. It was never completed, but it showed the nation the feasibility of canals. As the country expanded westward, settlers in western New York, Pennsylvania, and Ohio needed a means to ship goods. Canals linking natural waterways seemed to offer an effective solution.",
-          "In 1791 engineers commissioned by the state of New York investigated the possibility of a canal between Albany on the Hudson River and Buffalo on Lake Erie, which would link the Great Lakes area with the Atlantic seacoast. It would avoid the mountains that served as a barrier to canals from the Delaware and Potomac rivers.",
-          "The first attempt to dig the canal, to be called the Erie Canal, was made by private companies, but only a comparatively small portion was built before the project was halted for lack of funds. The cost of the project was an estimated five million dollars, an enormous amount for those days. There was some on-again-off-again Federal funding, but the War of 1812 put an end to this. In 1817 DeWitt Clinton was elected Governor of New York and persuaded the state to finance and build the canal. It was completed in 1825, costing two million dollars more than expected.",
-          "The canal rapidly lived up to its sponsors' faith, quickly paying for itself through tolls. It was far more economical than any other form of transportation at the time. It permitted trade between the Great Lakes region and East Coast, robbing the Mississippi River of much of its traffic. It allowed New York to supplant Boston, Philadelphia, and other Eastern cities as the chief center of both domestic and foreign commerce. Cities sprang up along the canal. It also contributed in a number of ways to the North's victory over the South in the Civil War.",
-          "An expansion of the canal was planned in 1849. Increased traffic would undoubtedly have warranted its construction had it not been for the development of the railroads."
-        ]
-      },
-      {
-        id: "passage_3",
-        title: "Passage 3 (Questions 24–33) — Distress Signals of Trees",
-        lines: [
-          "It's a sound you will probably never hear, a sickened tree sending out a distress signal. But a group of scientists has heard the cries, and they think some insects also hear the trees and are drawn to them like vultures to a dying animal.",
-          "Researchers with the U.S. Department of Agriculture's Forest Service fastened sensors to the bark of parched trees and clearly heard distress calls. According to one of the scientists, most drought-stricken trees transmit their plight in the 50- to 500-kilohertz range. (The unaided human ear can detect no more than 20 kilohertz.) Red oak, maple, white pine, and birch all make slightly different sounds in the form of vibrations at the surface of the wood.",
-          "The scientists think that the vibrations are created when the water columns inside tubes that run the length of the tree break, a result of too little water flowing through them. These fractured columns send out distinctive vibration patterns. Because some insects communicate at ultrasonic frequencies, they may pick up the trees' vibrations and attack the weakened trees. Researchers are now running tests with potted trees that have been deprived of water to see if the sound is what attracts the insects. \"Water-stressed trees also smell differently from other trees, and they experience thermal changes, so insects could be responding to something other than sound,\" one scientist said."
-        ]
-      },
-      {
-        id: "passage_4",
-        title: "Passage 4 (Questions 34–41) — Analogy and Homology",
-        lines: [
-          "The concepts of analogy and homology are probably easier to exemplify than to define. When different species are structurally compared, certain features can be described as either analogous or homologous. For example, flight requires certain rigid aeronautical principles of design, yet birds, bats, and insects have all conquered the air. The wings of all three types of animals derive from different embryological structures, but they perform the same functions. In this case, the flight organs of these creatures can be said to be analogous. In contrast, features that arise from the same structures in the embryo but are used in different functions are said to be homologous. The pectoral fins of a fish, the wings of a bird, and the forelimbs of a mammal are all homologous structures. They are genetically related in the sense that both the forelimb and the wing evolved from the fin."
-        ]
-      },
-      {
-        id: "passage_5",
-        title: "Passage 5 (Questions 42–50) — Charlie Chaplin's Modern Times",
-        lines: [
-          "Probably the most famous film commenting on twentieth century technology is Modern Times, made in 1936. Charlie Chaplin was motivated to make the film by a reporter who, while interviewing him, happened to describe working conditions in industrial Detroit. Chaplin was told that healthy young farm boys were lured to the city to work on automotive assembly lines. Within four or five years, these young men's health was destroyed by the stress of work in the factories.",
-          "The film opens with a shot of a mass of sheep making their way down a crowded ramp. Abruptly the scene shifts to a scene of factory workers jostling one another on their way to a factory. However, the rather bitter note of criticism in the implied comparison is not sustained. It is replaced by a gentler note of satire. Chaplin prefers to entertain rather than lecture.",
-          "Scenes of factory interiors account for only about one-third of the footage of Modern Times, but they contain some of the most pointed social commentary as well as the most comic situations. No one who has seen the film can ever forget Chaplin vainly trying to keep pace with the fast-moving conveyor belt, almost losing his mind in the process. Another popular scene involves an automatic feeding machine brought to the assembly line so that workers need not interrupt their labor to eat. The feeding machine malfunctions, hurling food at Chaplin, who is strapped into his position on the assembly line and cannot escape. This serves to illustrate people's utter helplessness in the face of machines that are meant to serve their basic needs.",
-          "Clearly, Modern Times has its faults, but it remains the best film treating technology within a social context. It does not offer a radical social message, but it does accurately reflect the sentiments of many who feel they are victims of an over-mechanized world."
-        ]
-      }
-    ],
+    passages: (() => {
+      const ln = (n) => `<span class="inline-block text-[10px] font-sans font-bold text-blue-700 bg-blue-50 border border-blue-200 px-1 rounded mx-0.5 align-middle select-none">[${n}]</span>`;
+      return [
+        {
+          id: "passage_1",
+          title: "Passage 1 (Questions 1–11) — The Life Cycle of the Sun",
+          lines: [
+            `${ln(1)} The Sun today is a yellow dwarf star. It is fueled by thermonuclear ${ln(2)} reactions near its center that convert hydrogen to helium. The Sun ${ln(3)} has existed in its present state for about 4 billion, 600 million ${ln(4)} years and is thousands of times larger than the Earth.`,
+            `${ln(5)} By studying other stars, astronomers can predict what the ${ln(6)} rest of the Sun's life will be like. About 5 billion years ${ln(7)} from now, the core of the Sun will shrink and become hotter. ${ln(8)} The surface temperature will fall. The higher temperature of ${ln(9)} the center will increase the rate of thermonuclear reactions. ${ln(10)} The outer regions of the Sun will expand approximately 35 ${ln(11)} million miles, about the distance to Mercury, which is the ${ln(12)} closest planet to the Sun. The Sun will then be a red giant ${ln(13)} star. Temperatures on the Earth will become too hot for life ${ln(14)} to exist.`,
+            `${ln(15)} Once the Sun has used up its thermonuclear energy as a red giant, ${ln(16)} it will begin to shrink. After it shrinks to the size of the Earth, ${ln(17)} it will become a white dwarf star. The Sun may throw off huge ${ln(18)} amounts of gases in violent eruptions called nova explosions ${ln(19)} as it changes from a red giant to a white dwarf.`,
+            `${ln(20)} After billions of years as a white dwarf, the Sun will have ${ln(21)} used up all its fuel and will have lost its heat. Such a star ${ln(22)} is called a black dwarf. After the Sun has become a black dwarf, ${ln(23)} the Earth will be dark and cold. If any atmosphere remains there, ${ln(24)} it will have frozen onto the Earth's surface.`
+          ]
+        },
+        {
+          id: "passage_2",
+          title: "Passage 2 (Questions 12–23) — The Erie Canal",
+          lines: [
+            `${ln(1)} It is said that George Washington was one of the first to realize ${ln(2)} how important the building of canals would be to the nation's ${ln(3)} development. In fact, before he became President, he headed the ${ln(4)} first company in the United States to build a canal which was to ${ln(5)} connect the Ohio and Potomac rivers. It was never completed, but ${ln(6)} it showed the nation the feasibility of canals. As the country ${ln(7)} expanded westward, settlers in western New York, Pennsylvania, ${ln(8)} and Ohio needed a means to ship goods. Canals linking natural ${ln(9)} waterways seemed to offer an effective solution.`,
+            `${ln(10)} In 1791 engineers commissioned by the state of New York ${ln(11)} investigated the possibility of a canal between Albany on the ${ln(12)} Hudson River and Buffalo on Lake Erie, which would link the ${ln(13)} Great Lakes area with the Atlantic seacoast. It would avoid ${ln(14)} the mountains that served as a barrier to canals from the ${ln(15)} Delaware and Potomac rivers.`,
+            `${ln(16)} The first attempt to dig the canal, to be called the Erie Canal, ${ln(17)} was made by private companies, but only a comparatively small ${ln(18)} portion was built before the project was halted for lack of funds. ${ln(19)} The cost of the project was an estimated five million dollars, an ${ln(20)} enormous amount for those days. There was some on-again-off-again ${ln(21)} Federal funding, but the War of 1812 put an end to this. In 1817 ${ln(22)} DeWitt Clinton was elected Governor of New York and persuaded ${ln(23)} the state to finance and build the canal. It was completed in ${ln(24)} 1825, costing two million dollars more than expected.`,
+            `${ln(25)} The canal rapidly lived up to its sponsors' faith, quickly ${ln(26)} paying for itself through tolls. It was far more economical than ${ln(27)} any other form of transportation at the time. It permitted trade ${ln(28)} between the Great Lakes region and East Coast, robbing the ${ln(29)} Mississippi River of much of its traffic. It allowed New York to ${ln(30)} supplant Boston, Philadelphia, and other Eastern cities as the ${ln(31)} chief center of both domestic and foreign commerce. Cities sprang ${ln(32)} up along the canal. It also contributed in a number of ways to ${ln(33)} the North's victory over the South in the Civil War.`,
+            `${ln(34)} An expansion of the canal was planned in 1849. Increased ${ln(35)} traffic would undoubtedly have warranted its construction had it ${ln(36)} not been for the development of the railroads.`
+          ]
+        },
+        {
+          id: "passage_3",
+          title: "Passage 3 (Questions 24–33) — Distress Signals of Trees",
+          lines: [
+            `${ln(1)} It's a sound you will probably never hear, a sickened tree ${ln(2)} sending out a distress signal. But a group of scientists has ${ln(3)} heard the cries, and they think some insects also hear the ${ln(4)} trees and are drawn to them like vultures to a dying animal.`,
+            `${ln(5)} Researchers with the U.S. Department of Agriculture's Forest ${ln(6)} Service fastened sensors to the bark of parched trees and ${ln(7)} clearly heard distress calls. According to one of the scientists, ${ln(8)} most drought-stricken trees transmit their plight in the 50- to ${ln(9)} 500-kilohertz range. (The unaided human ear can detect no more ${ln(10)} than 20 kilohertz.) Red oak, maple, white pine, and birch all ${ln(11)} make slightly different sounds in the form of vibrations at the ${ln(12)} surface of the wood.`,
+            `${ln(13)} The scientists think that the vibrations are created when the ${ln(14)} water columns inside tubes that run the length of the tree break, ${ln(15)} a result of too little water flowing through them. These fractured ${ln(16)} columns send out distinctive vibration patterns. Because some ${ln(17)} insects communicate at ultrasonic frequencies, they may pick up ${ln(18)} the trees' vibrations and attack the weakened trees. Researchers ${ln(19)} are now running tests with potted trees that have been deprived ${ln(20)} of water to see if the sound is what attracts the insects. ${ln(21)} "Water-stressed trees also smell differently from other trees, ${ln(22)} and they experience thermal changes, so insects could be ${ln(23)} responding to something other than sound," one scientist said.`
+          ]
+        },
+        {
+          id: "passage_4",
+          title: "Passage 4 (Questions 34–41) — Analogy and Homology",
+          lines: [
+            `${ln(1)} The concepts of analogy and homology are probably easier to ${ln(2)} exemplify than to define. When different species are structurally ${ln(3)} compared, certain features can be described as either analogous ${ln(4)} or homologous. For example, flight requires certain rigid ${ln(5)} aeronautical principles of design, yet birds, bats, and insects ${ln(6)} have all conquered the air. The wings of all three types of ${ln(7)} animals derive from different embryological structures, but they ${ln(8)} perform the same functions. In this case, the flight organs of ${ln(9)} these creatures can be said to be analogous. In contrast, features ${ln(10)} that arise from the same structures in the embryo but are used in ${ln(11)} different functions are said to be homologous. The pectoral fins of ${ln(12)} a fish, the wings of a bird, and the forelimbs of a mammal are all ${ln(13)} homologous structures. They are genetically related in the sense ${ln(14)} that both the forelimb and the wing evolved from the fin.`
+          ]
+        },
+        {
+          id: "passage_5",
+          title: "Passage 5 (Questions 42–50) — Charlie Chaplin's Modern Times",
+          lines: [
+            `${ln(1)} Probably the most famous film commenting on twentieth century ${ln(2)} technology is Modern Times, made in 1936. Charlie Chaplin was ${ln(3)} motivated to make the film by a reporter who, while interviewing ${ln(4)} him, happened to describe working conditions in industrial ${ln(5)} Detroit. Chaplin was told that healthy young farm boys were ${ln(6)} lured to the city to work on automotive assembly lines. Within ${ln(7)} four or five years, these young men's health was destroyed by ${ln(8)} the stress of work in the factories.`,
+            `${ln(9)} The film opens with a shot of a mass of sheep making their way ${ln(10)} down a crowded ramp. Abruptly the scene shifts to a scene of ${ln(11)} factory workers jostling one another on their way to a factory. ${ln(12)} However, the rather bitter note of criticism in the implied ${ln(13)} comparison is not sustained. It is replaced by a gentler note of ${ln(14)} satire. Chaplin prefers to entertain rather than lecture.`,
+            `${ln(15)} Scenes of factory interiors account for only about one-third of ${ln(16)} the footage of Modern Times, but they contain some of the most ${ln(17)} pointed social commentary as well as the most comic situations. ${ln(18)} No one who has seen the film can ever forget Chaplin vainly ${ln(19)} trying to keep pace with the fast-moving conveyor belt, almost losing ${ln(20)} his mind in the process. Another popular scene involves an ${ln(21)} automatic feeding machine brought to the assembly line so that ${ln(22)} workers need not interrupt their labor to eat. The feeding machine ${ln(23)} malfunctions, hurling food at Chaplin, who is strapped into his ${ln(24)} position on the assembly line and cannot escape. This serves to ${ln(25)} illustrate people's utter helplessness in the face of machines ${ln(26)} that are meant to serve their basic needs.`,
+            `${ln(27)} Clearly, Modern Times has its faults, but it remains the best ${ln(28)} film treating technology within a social context. It does not ${ln(29)} offer a radical social message, but it does accurately reflect ${ln(30)} the sentiments of many who feel they are victims of an ${ln(31)} over-mechanized world.`
+          ]
+        }
+      ];
+    })(),
     questions: [
       // Passage 1 (1–11)
       { no: 1, passageId: "passage_1", prompt: "What is the primary purpose of this passage?", options: ["To alert people to the dangers posed by the Sun", "To discuss conditions on Earth in the far future", "To present a theory about red giant stars", "To describe changes that the Sun will go through"], answer: "D" },
