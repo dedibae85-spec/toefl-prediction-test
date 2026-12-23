@@ -4,19 +4,40 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TOEFL PBT Prediction Test | Universal London English School (ULES)</title>
+  <meta name="description" content="Portal TOEFL PBT Prediction Test Universal London English School (ULES), Palopo. Tes prediksi mandiri, bukan tes resmi ETS." />
   <link rel="icon" type="image/png" href="./logoules.png" />
   <link rel="apple-touch-icon" href="./logoules.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
   <script src="./questions.js"></script>
   <style>
-    body { font-family: 'Inter', sans-serif; }
-    .passage-font { font-family: 'Merriweather', Georgia, serif; }
+    body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    .passage-font { font-family: 'Merriweather', Georgia, 'Times New Roman', serif; }
     u { text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 600; }
+    /* Ukuran huruf ruang ujian (Prioritas 2) */
+    #examContentContainer[data-font="small"] .text-sm { font-size: 0.8125rem; line-height: 1.45rem; }
+    #examContentContainer[data-font="large"] .text-sm { font-size: 1rem; line-height: 1.65rem; }
+    #examContentContainer[data-font="xlarge"] .text-sm { font-size: 1.125rem; line-height: 1.8rem; }
+    .qcard { scroll-margin-top: 170px; }
+    .qcard.q-current { outline: 2px solid #2563eb; outline-offset: 1px; }
+    .nav-btn { min-width: 2.25rem; padding: 0.35rem 0.25rem; border-radius: 0.5rem; font-size: 0.75rem; font-weight: 700; border: 1px solid #cbd5e1; background: #fff; color: #334155; }
+    .nav-btn.nav-answered { background: #0F1E3D; color: #fff; border-color: #0F1E3D; }
+    .nav-btn.nav-flagged { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+    .nav-btn.nav-answered.nav-flagged { background: #b45309; color: #fff; border-color: #b45309; }
+    .nav-btn.nav-current { outline: 2px solid #2563eb; outline-offset: 1px; }
+    @media print { #examToolbar, #resumeBanner, #pendingResultBanner { display: none !important; } }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
 
+  <!--
+    UPGRADE PAKET PRIORITAS 1-4 (lihat README-PANDUAN.txt di paket toefl-upgrade):
+    autosave + lanjutkan sesi, timer deadline, peringatan soal kosong, navigator soal
+    + tanda ragu-ragu, audio anti-seek, cek perangkat, toolbar lengket + ukuran huruf,
+    persetujuan privasi, disclaimer ETS, kode/QR verifikasi sertifikat, jawaban mentah
+    untuk penilaian server, pengacakan opsi (Structure A & Reading), dukungan multi-paket.
+    Kontrak API Apps Script lama dipertahankan (getInitData/register/verifyToken/submitExam).
+  -->
   <!-- KONFIGURASI URL WEB APP APPS SCRIPT -->
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwwelcknByOz3O2g0W0dYnckNKLqhhZdk06KmLLynpNj13QjWdC7hIQf5LZFGu9BTuQ/exec";
@@ -52,6 +73,22 @@
   <!-- VIEW 1: PORTAL DEPAN (PENDAFTARAN & MASUK RUANG UJIAN)    -->
   <!-- ========================================================= -->
   <main id="portalView" class="flex-1 max-w-4xl w-full mx-auto px-4 py-8">
+    <!-- Banner lanjutkan sesi tersimpan (autosave) -->
+    <div id="resumeBanner" class="hidden mb-6 bg-amber-50 border border-amber-300 rounded-2xl p-5 shadow-sm">
+      <h2 class="text-sm font-extrabold text-amber-900">Sesi ujian tersimpan ditemukan</h2>
+      <p id="resumeBannerText" class="text-xs text-amber-800 mt-1 leading-relaxed"></p>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <button type="button" onclick="resumeSavedSession()" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-lg transition">Lanjutkan Ujian</button>
+        <button type="button" onclick="discardSavedSession()" class="px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold rounded-lg border border-slate-300 transition">Hapus Sesi Tersimpan</button>
+      </div>
+      <p class="text-[11px] text-amber-700 mt-2">Catatan: waktu ujian tetap berjalan selama halaman tertutup. Jika waktu bagian yang sedang berjalan sudah habis, sistem otomatis melanjutkan ke bagian berikutnya.</p>
+    </div>
+    <!-- Banner hasil belum terkirim -->
+    <div id="pendingResultBanner" class="hidden mb-6 bg-red-50 border border-red-300 rounded-2xl p-5 shadow-sm">
+      <h2 class="text-sm font-extrabold text-red-900">Hasil ujian sebelumnya belum terkirim ke server</h2>
+      <p id="pendingResultText" class="text-xs text-red-800 mt-1 leading-relaxed"></p>
+      <button type="button" onclick="retryPendingResult()" class="mt-3 px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-lg transition">Kirim Ulang Hasil Sekarang</button>
+    </div>
     <!-- Tab Switcher -->
     <div class="grid grid-cols-2 bg-white p-1.5 rounded-xl shadow-sm border border-slate-200 mb-6">
       <button id="tabBtnReg" onclick="switchPortalTab('register')" class="py-3 px-4 rounded-lg text-sm font-bold transition bg-[#0F1E3D] text-white shadow">
@@ -171,6 +208,11 @@
           </select>
         </div>
 
+        <label class="flex items-start gap-2.5 bg-slate-50 border border-slate-200 rounded-lg p-3.5 cursor-pointer">
+          <input type="checkbox" id="regPrivacyConsent" required class="mt-0.5 accent-[#0F1E3D]">
+          <span class="text-xs text-slate-700 leading-relaxed">Saya menyetujui pengumpulan dan penggunaan data pribadi saya (nama, tempat/tanggal lahir, NIK/NIM/paspor, nomor WhatsApp, email, dan instansi) untuk keperluan pendaftaran, pelaksanaan tes, penerbitan sertifikat, dan komunikasi terkait layanan ULES, sesuai <button type="button" onclick="openPrivacyModal()" class="font-bold text-blue-800 hover:underline">Kebijakan Privasi</button>. *</span>
+        </label>
+
         <button type="submit" id="btnSubmitReg" class="w-full py-3.5 bg-[#0F1E3D] hover:bg-blue-900 text-white font-bold text-sm rounded-xl transition shadow">
           Daftar & Dapatkan Nomor Registrasi
         </button>
@@ -232,12 +274,103 @@
         </form>
       </div>
     </section>
+
+    <!-- PANEL C: VERIFIKASI SERTIFIKAT -->
+    <section id="verifyPanel" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mt-6">
+      <div class="bg-gradient-to-r from-[#0F1E3D] to-[#1E3A8A] p-6 text-white">
+        <h2 class="text-xl font-bold">Verifikasi Sertifikat ULES</h2>
+        <p class="text-xs text-blue-100 mt-1">Masukkan kode verifikasi yang tercetak pada sertifikat / laporan hasil peserta.</p>
+      </div>
+      <div class="p-6 space-y-4">
+        <form onsubmit="handleVerifyCertificate(event)" class="flex flex-col sm:flex-row gap-3">
+          <input type="text" id="inputVerifyCode" required placeholder="Contoh: ULES-XXXX-XXXX" class="flex-1 px-4 py-3 border border-slate-300 rounded-xl text-base font-mono uppercase focus:ring-2 focus:ring-blue-600 focus:outline-none">
+          <button type="submit" id="btnVerifyCert" class="px-5 py-3 bg-[#0F1E3D] hover:bg-blue-900 text-white font-bold text-sm rounded-xl transition shadow">Periksa Kode</button>
+        </form>
+        <div id="verifyResult" class="hidden text-xs rounded-lg p-4 border"></div>
+      </div>
+    </section>
+    <p class="text-center mt-4">
+      <button type="button" onclick="toggleVerifyPanel()" class="text-xs font-bold text-blue-800 hover:underline">Verifikasi keaslian sertifikat →</button>
+    </p>
   </main>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1B: CEK PERANGKAT & PERSETUJUAN TATA TERTIB          -->
+  <!-- ========================================================= -->
+  <section id="preTestView" class="hidden flex-1 max-w-3xl w-full mx-auto px-4 py-8">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-[#0F1E3D] to-[#1E3A8A] p-6 text-white">
+        <h2 class="text-xl font-bold">Cek Perangkat Sebelum Ujian</h2>
+        <p id="preTestParticipant" class="text-xs text-blue-100 mt-1"></p>
+      </div>
+      <div class="p-6 space-y-5">
+        <div class="space-y-3 text-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <div>
+              <p class="font-bold text-slate-800">1. Tes suara speaker / headset</p>
+              <p class="text-xs text-slate-600 mt-0.5">Tekan tombol, lalu pastikan Anda mendengar bunyi nada dengan jelas.</p>
+            </div>
+            <button type="button" onclick="playSpeakerTest()" class="px-4 py-2.5 bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold rounded-lg transition">Putar Bunyi Tes</button>
+          </div>
+          <p id="speakerTestStatus" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg p-3"></p>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5 text-xs text-slate-700">
+            <p class="font-bold text-slate-800 text-sm">2. Status perangkat & koneksi</p>
+            <p>Status koneksi: <strong id="preTestConn">-</strong></p>
+            <p>Browser: <span id="preTestBrowser" class="font-mono break-all">-</span></p>
+            <p>Ukuran layar: <span id="preTestScreen">-</span></p>
+            <p class="text-slate-500">Jawaban tersimpan otomatis di perangkat ini selama ujian. Jika halaman ter-refresh atau browser tertutup, buka kembali halaman ini dan pilih "Lanjutkan Ujian" — waktu tetap berjalan.</p>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-900 space-y-1.5">
+            <p class="font-bold text-sm">3. Tata tertib ujian</p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>Total 115 menit: Listening 35 menit, Structure 25 menit, Reading 55 menit. Waktu tiap bagian berjalan terus dan tidak dapat dijeda.</li>
+              <li>Audio Listening setiap bagian hanya dapat diputar 1 kali, tidak dapat digeser maju/mundur.</li>
+              <li>Setelah pindah bagian, Anda tidak dapat kembali ke bagian sebelumnya.</li>
+              <li>Dilarang membuka tab/aplikasi lain, menggunakan bantuan orang lain, kamus, atau alat bantu apa pun selama ujian.</li>
+              <li>Hasil tes ini adalah skor prediksi ULES, bukan skor tes resmi ETS.</li>
+            </ul>
+          </div>
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" id="preTestAgree" class="mt-0.5 accent-[#0F1E3D]" onchange="document.getElementById('btnStartExam').disabled = !this.checked">
+            <span class="text-xs text-slate-700 leading-relaxed">Saya sudah mengecek suara perangkat, memahami tata tertib di atas, dan siap memulai ujian. Saya paham waktu mulai berjalan begitu tombol di bawah ditekan. *</span>
+          </label>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" id="btnStartExam" disabled onclick="confirmStartExam()" class="flex-1 min-w-52 py-3.5 bg-amber-600 hover:bg-amber-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm rounded-xl transition shadow">Mulai Ujian Sekarang</button>
+          <button type="button" onclick="enterFullscreen()" class="px-5 py-3.5 bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm rounded-xl transition">Layar Penuh (Opsional)</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ========================================================= -->
   <!-- VIEW 2: RUANG UJIAN FULL TEST (140 SOAL BERBASIS TIMER)   -->
   <!-- ========================================================= -->
   <section id="examRoomView" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+    <!-- Toolbar lengket: timer, progres, ukuran huruf, navigator soal -->
+    <div id="examToolbar" class="sticky top-16 md:top-20 z-30 bg-white/95 backdrop-blur rounded-xl border border-slate-300 shadow-md p-3 mb-5">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+        <span class="font-extrabold text-[#0F1E3D]">Sisa waktu: <span id="toolbarTimer" class="font-mono text-base text-amber-700">--:--</span></span>
+        <span class="text-slate-600">Terjawab: <strong id="toolbarAnswered" class="text-blue-700">0 / 50</strong></span>
+        <span id="toolbarConn" class="font-bold text-emerald-700">● Online</span>
+        <span class="text-emerald-700 font-semibold" id="autosaveStatus">Tersimpan otomatis ✓</span>
+        <span class="ml-auto flex items-center gap-1.5">
+          <span class="text-slate-500 font-semibold">Huruf:</span>
+          <button type="button" onclick="changeFontSize(-1)" class="px-2 py-1 rounded-md border border-slate-300 bg-white font-bold" aria-label="Perkecil huruf">A-</button>
+          <button type="button" onclick="changeFontSize(1)" class="px-2 py-1 rounded-md border border-slate-300 bg-white font-bold" aria-label="Perbesar huruf">A+</button>
+          <button type="button" onclick="toggleNavigator()" class="px-3 py-1 rounded-md bg-[#0F1E3D] text-white font-bold">Navigator Soal</button>
+        </span>
+      </div>
+      <div id="questionNavigator" class="hidden mt-3 pt-3 border-t border-slate-200">
+        <div class="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-600 mb-2">
+          <span><span class="inline-block w-3 h-3 rounded bg-[#0F1E3D] align-middle"></span> Terjawab</span>
+          <span><span class="inline-block w-3 h-3 rounded bg-amber-100 border border-amber-500 align-middle"></span> Ragu-ragu</span>
+          <span><span class="inline-block w-3 h-3 rounded bg-white border border-slate-300 align-middle"></span> Belum dijawab</span>
+          <span>Klik nomor untuk melompat ke soal.</span>
+        </div>
+        <div id="navigatorGrid" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </div>
     <!-- Stepper Progres Section -->
     <div class="bg-white rounded-xl border border-slate-200 p-3 mb-5 flex flex-wrap items-center justify-between gap-2 shadow-sm">
       <div class="flex items-center gap-2 text-xs font-bold">
@@ -259,7 +392,7 @@
     </div>
 
     <!-- Container Soal Dinamis -->
-    <div id="examContentContainer" class="space-y-6"></div>
+    <div id="examContentContainer" class="space-y-6" data-font="normal"></div>
 
     <!-- Navigasi Bawah Section -->
     <div class="mt-8 bg-white rounded-xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-4 shadow-sm">
@@ -285,7 +418,7 @@
         <div class="bg-gradient-to-br from-blue-50 to-amber-50 border border-blue-200 rounded-2xl p-6 text-center">
           <p class="text-xs uppercase tracking-wider font-bold text-slate-500">Total Skor Prediksi TOEFL PBT</p>
           <p id="resTotalScore" class="text-5xl font-extrabold text-[#0F1E3D] my-2">0</p>
-          <p class="text-xs text-slate-600">Skala Penilaian Institutional TOEFL PBT (310 – 677)</p>
+          <p class="text-xs text-slate-600">Skala Penilaian Institutional TOEFL PBT (217 – 677)</p>
         </div>
 
         <div class="grid grid-cols-3 gap-4 text-center">
@@ -306,6 +439,15 @@
           </div>
         </div>
 
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row items-center gap-5">
+          <img id="certQrImg" alt="Kode QR verifikasi sertifikat" class="w-32 h-32 bg-white p-1.5 border border-slate-300 rounded-lg shrink-0" />
+          <div class="text-center sm:text-left space-y-1.5">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Kode Verifikasi Sertifikat</p>
+            <p id="certVerifyCode" class="text-xl font-mono font-extrabold text-[#0F1E3D]">-</p>
+            <p class="text-xs text-slate-600 leading-relaxed">Pindai QR atau buka <span id="certVerifyUrl" class="font-mono break-all text-blue-800"></span> untuk memeriksa keaslian hasil ini. Cantumkan kode ini saat konfirmasi penerbitan sertifikat ke admin.</p>
+          </div>
+        </div>
+
         <div id="saveScoreStatus" class="text-xs text-center p-3 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium">
           Menyimpan hasil ujian ke database Universal London English School...
         </div>
@@ -318,6 +460,7 @@
             Konfirmasi Penerbitan Sertifikat ke Admin
           </a>
         </div>
+        <p class="text-[11px] text-slate-500 leading-relaxed text-center">Laporan ini adalah hasil <strong>tes prediksi</strong> yang diselenggarakan mandiri oleh Universal London English School (ULES). Tes ini bukan tes TOEFL® resmi, tidak diselenggarakan oleh ETS, dan ULES tidak berafiliasi dengan ETS. TOEFL® adalah merek dagang terdaftar ETS. Penerimaan skor untuk keperluan akademik/karier mengikuti kebijakan instansi tujuan masing-masing.</p>
       </div>
     </div>
   </section>
@@ -334,9 +477,32 @@
         <p>Email: <a href="mailto:ulesplp@gmail.com" class="text-slate-200 hover:underline">ulesplp@gmail.com</a></p>
         <p>WhatsApp Admin: <a href="https://api.whatsapp.com/send?phone=6285255889883" target="_blank" rel="noopener noreferrer" class="text-slate-200 hover:underline">0852-5588-9883</a></p>
         <p class="text-[11px] text-slate-500">Portal Resmi Tes: toefl.dedibae.my.id</p>
+        <p><button type="button" onclick="openPrivacyModal()" class="text-slate-200 hover:underline">Kebijakan Privasi</button></p>
       </div>
     </div>
+    <p class="max-w-6xl mx-auto mt-5 pt-4 border-t border-slate-800 text-[11px] text-slate-500 leading-relaxed text-center sm:text-left">
+      TOEFL® PBT Prediction Test di portal ini adalah tes prediksi yang diselenggarakan mandiri oleh Universal London English School (ULES) untuk keperluan latihan dan estimasi skor. Tes ini bukan tes TOEFL® resmi dan tidak berafiliasi dengan, disponsori oleh, atau diselenggarakan oleh ETS (Educational Testing Service). TOEFL® adalah merek dagang terdaftar ETS.
+    </p>
   </footer>
+
+  <!-- MODAL KEBIJAKAN PRIVASI -->
+  <div id="privacyModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 flex items-end sm:items-center justify-center p-3" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <div class="bg-white rounded-2xl shadow-xl max-w-2xl w-full max-h-[85vh] overflow-y-auto">
+      <div class="sticky top-0 bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+        <h2 id="privacyTitle" class="text-base font-extrabold text-[#0F1E3D]">Kebijakan Privasi ULES</h2>
+        <button type="button" onclick="closePrivacyModal()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">Tutup</button>
+      </div>
+      <div class="px-6 py-5 text-xs text-slate-700 leading-relaxed space-y-3">
+        <p><strong>Data yang dikumpulkan.</strong> Saat pendaftaran: nama lengkap, tempat/tanggal lahir, NIK/NIM/nomor paspor, nomor WhatsApp, alamat email, asal instansi, dan pilihan jadwal. Saat ujian: jawaban, skor, waktu pengerjaan, dan kode verifikasi sertifikat.</p>
+        <p><strong>Tujuan penggunaan.</strong> Data digunakan untuk memproses pendaftaran dan pembayaran, memberi akses ruang ujian, menilai hasil, menerbitkan sertifikat, memverifikasi keaslian sertifikat, serta menghubungi peserta terkait layanan ULES (misalnya konfirmasi pembayaran, jadwal, dan penerbitan sertifikat).</p>
+        <p><strong>Penyimpanan.</strong> Data pendaftaran dan hasil ujian disimpan pada sistem administrasi ULES (termasuk layanan Google yang digunakan ULES untuk formulir/database). Selama ujian, salinan jawaban dan sisa waktu juga tersimpan sementara di peramban (browser) perangkat peserta agar sesi dapat dilanjutkan jika halaman ter-refresh; salinan ini terhapus otomatis setelah ujian selesai, dan dapat dihapus manual melalui menu hapus data situs pada browser.</p>
+        <p><strong>Pembagian data.</strong> ULES tidak menjual data pribadi peserta. Data hanya dibagikan kepada pihak yang diperlukan untuk menjalankan layanan (misalnya penyedia infrastruktur formulir/database) atau jika diwajibkan oleh hukum. Verifikasi sertifikat melalui kode/QR hanya menampilkan data hasil yang relevan (nama, nomor registrasi, skor, dan tanggal tes) kepada pihak yang memegang kode tersebut.</p>
+        <p><strong>Keamanan & retensi.</strong> Akses data dibatasi untuk admin ULES yang berwenang. Data disimpan selama diperlukan untuk keperluan sertifikat dan administrasi, sesuai kebijakan retensi ULES.</p>
+        <p><strong>Hak peserta.</strong> Peserta dapat meminta akses, koreksi, atau penghapusan data pribadinya dengan menghubungi admin ULES melalui email <a class="text-blue-800 hover:underline" href="mailto:ulesplp@gmail.com">ulesplp@gmail.com</a> atau WhatsApp 0852-5588-9883. Penghapusan data dapat memengaruhi kemampuan ULES memverifikasi sertifikat yang telah diterbitkan.</p>
+        <p><strong>Persetujuan.</strong> Dengan mencentang kotak persetujuan pada formulir pendaftaran, peserta menyetujui pengumpulan dan penggunaan data sebagaimana dijelaskan di atas.</p>
+      </div>
+    </div>
+  </div>
 
   <!-- ========================================================= -->
   <!-- LOGIKA APLIKASI CLIENT-SIDE                               -->
@@ -345,14 +511,245 @@
     let activeParticipant = null;
     let currentSection = 1; // 1 = Listening, 2 = Structure, 3 = Reading
     let timerInterval = null;
-    let remainingSeconds = 0;
+    let sectionDeadline = null; // timestamp ms: batas akhir bagian yang sedang berjalan
     let isExamInProgress = false;
     let lastExamPayload = null;
+    let examStartedAt = null;
+    let currentQuestionNo = null;
+    let advancingSection = false;
 
     // Menyimpan jawaban peserta: { listening: {1: 'A'}, structure: {...}, reading: {...} }
-    const userAnswers = { listening: {}, structure: {}, reading: {} };
-    // Melacak audio yang sudah diputar
-    const playedAudios = {};
+    // Huruf yang disimpan adalah huruf ASLI pada bank soal (pengacakan tampilan opsi
+    // dipetakan kembali ke huruf asli), sehingga penilaian tidak berubah.
+    let userAnswers = { listening: {}, structure: {}, reading: {} };
+    // Tanda ragu-ragu per soal
+    let flaggedQuestions = { listening: {}, structure: {}, reading: {} };
+    // Melacak audio yang sudah selesai diputar (terkunci)
+    let playedAudios = {};
+    // Titik terjauh audio yang sudah didengar (anti-seek)
+    let audioProgress = {};
+    const restoringAudio = {};
+
+    // ---- Paket soal (Prioritas 3: dukungan multi-paket) ----
+    // Paket aktif bawaan adalah TOEFL_EXAM_DATA dari questions.js.
+    // Paket tambahan dapat didaftarkan kelak lewat window.TOEFL_EXAM_PACKAGES =
+    // { paketB: { label: 'Paket B', data: {...schema sama...} } } dan dipilih
+    // otomatis bila respons verifyToken memuat field paket/packageId yang cocok.
+    let activePackageId = "default";
+    function getExamData() {
+      const packs = window.TOEFL_EXAM_PACKAGES || {};
+      if (activePackageId !== "default" && packs[activePackageId] && packs[activePackageId].data) {
+        return packs[activePackageId].data;
+      }
+      return TOEFL_EXAM_DATA;
+    }
+    function resolvePackage(participant) {
+      const wanted = participant && (participant.paket || participant.packageId || participant.paketSoal);
+      const packs = window.TOEFL_EXAM_PACKAGES || {};
+      activePackageId = wanted && packs[wanted] ? wanted : "default";
+    }
+
+    // ---- Autosave sesi (Prioritas 1) ----
+    const SESSION_KEY = "ules_toefl_session_v1";
+    const PENDING_RESULT_KEY = "ules_toefl_pending_result_v1";
+    const FONT_KEY = "ules_toefl_font";
+    const SECTION_KEYS = { 1: "listening", 2: "structure", 3: "reading" };
+    const SECTION_TOTALS = { 1: 50, 2: 40, 3: 50 };
+
+    function saveSession() {
+      if (!isExamInProgress || !activeParticipant) return;
+      try {
+        localStorage.setItem(SESSION_KEY, JSON.stringify({
+          version: 1,
+          participant: activeParticipant,
+          packageId: activePackageId,
+          currentSection,
+          userAnswers,
+          flaggedQuestions,
+          playedAudios,
+          audioProgress,
+          sectionDeadline,
+          examStartedAt,
+          savedAt: Date.now()
+        }));
+        const el = document.getElementById("autosaveStatus");
+        if (el) el.textContent = "Tersimpan otomatis ✓ " + new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      } catch (err) { /* penyimpanan penuh/diblokir: ujian tetap berjalan */ }
+    }
+    function loadSavedSession() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        if (!raw) return null;
+        const data = JSON.parse(raw);
+        if (!data || !data.participant || !data.participant.regNo) return null;
+        return data;
+      } catch (err) { return null; }
+    }
+    function clearSavedSession() {
+      try { localStorage.removeItem(SESSION_KEY); } catch (err) {}
+      const banner = document.getElementById("resumeBanner");
+      if (banner) banner.classList.add("hidden");
+    }
+    function showResumeBannerIfAny() {
+      const saved = loadSavedSession();
+      const banner = document.getElementById("resumeBanner");
+      if (!saved || !banner) return;
+      const names = { 1: "Listening", 2: "Structure", 3: "Reading" };
+      const answered = [1, 2, 3].reduce((sum, n) => sum + Object.keys((saved.userAnswers || {})[SECTION_KEYS[n]] || {}).length, 0);
+      document.getElementById("resumeBannerText").textContent =
+        `Peserta ${saved.participant.nama || ""} (${saved.participant.regNo}) sedang mengerjakan Section ${saved.currentSection} — ${names[saved.currentSection] || ""}, ${answered} soal terjawab. Terakhir tersimpan ${new Date(saved.savedAt).toLocaleString("id-ID")}.`;
+      banner.classList.remove("hidden");
+    }
+    function discardSavedSession() {
+      if (!confirm("Hapus sesi ujian tersimpan di perangkat ini? Jawaban yang tersimpan akan hilang dan tidak dapat dipulihkan.")) return;
+      clearSavedSession();
+    }
+    function resumeSavedSession() {
+      const saved = loadSavedSession();
+      if (!saved) { clearSavedSession(); return; }
+      if (typeof TOEFL_EXAM_DATA === "undefined") {
+        alert("File bank soal (questions.js) gagal dimuat. Muat ulang halaman lalu coba lagi.");
+        return;
+      }
+      activeParticipant = saved.participant;
+      activePackageId = saved.packageId || "default";
+      userAnswers = saved.userAnswers || { listening: {}, structure: {}, reading: {} };
+      flaggedQuestions = saved.flaggedQuestions || { listening: {}, structure: {}, reading: {} };
+      playedAudios = saved.playedAudios || {};
+      audioProgress = saved.audioProgress || {};
+      examStartedAt = saved.examStartedAt || Date.now();
+      clearSavedSessionBannerOnly();
+      startExamSession(saved.currentSection || 1, saved.sectionDeadline || null);
+    }
+    function clearSavedSessionBannerOnly() {
+      const banner = document.getElementById("resumeBanner");
+      if (banner) banner.classList.add("hidden");
+    }
+
+    // ---- Hasil belum terkirim (antre kirim ulang) ----
+    function savePendingResult(payload) {
+      try { localStorage.setItem(PENDING_RESULT_KEY, JSON.stringify(payload)); } catch (err) {}
+    }
+    function clearPendingResult() {
+      try { localStorage.removeItem(PENDING_RESULT_KEY); } catch (err) {}
+      const banner = document.getElementById("pendingResultBanner");
+      if (banner) banner.classList.add("hidden");
+    }
+    function showPendingResultIfAny() {
+      let payload = null;
+      try { payload = JSON.parse(localStorage.getItem(PENDING_RESULT_KEY) || "null"); } catch (err) {}
+      if (!payload || !payload.regNo) return;
+      document.getElementById("pendingResultText").textContent =
+        `Hasil peserta ${payload.regNo} tersimpan di perangkat ini dan belum terkonfirmasi masuk database ULES. Skor resmi dihitung server setelah hasil terkirim. Pastikan koneksi internet aktif, lalu kirim ulang.`;
+      document.getElementById("pendingResultBanner").classList.remove("hidden");
+    }
+    async function retryPendingResult() {
+      let payload = null;
+      try { payload = JSON.parse(localStorage.getItem(PENDING_RESULT_KEY) || "null"); } catch (err) {}
+      if (!payload) { clearPendingResult(); return; }
+      try {
+        const res = await callApi({ action: "submitExam", data: payload });
+        if (res.success) {
+          clearPendingResult();
+          alert(`Hasil ujian berhasil terkirim ke database ULES. Total skor: ${res.totalScore}. Kode verifikasi sertifikat: ${res.certCode || "-"}. Terima kasih.`);
+        } else {
+          alert("Server menolak pengiriman: " + (res.message || "tidak diketahui") + ". Silakan hubungi admin ULES.");
+        }
+      } catch (err) {
+        alert("Masih gagal terhubung ke server. Periksa koneksi internet lalu coba lagi.");
+      }
+    }
+
+    // ---- Util: hash deterministik (seed acak opsi & kode verifikasi) ----
+    function hashString(str) {
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+    }
+    function seededPermutation(seedStr, n) {
+      let seed = parseInt(hashString(seedStr).slice(0, 8), 16) >>> 0;
+      const rand = () => {
+        seed = (seed + 0x6D2B79F5) >>> 0;
+        let t = seed;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+      const arr = Array.from({ length: n }, (_, i) => i);
+      for (let i = n - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+    // Pengacakan urutan opsi per peserta (Prioritas 3).
+    // AMAN untuk Structure Part A (1-15) dan Reading: tidak ada rujukan huruf opsi di soal.
+    // TIDAK diacak: Listening (instruksi audio menyebut pilihan (A)-(D); urutan narasi tidak diketahui)
+    // dan Structure Part B (16-40) karena huruf (A)-(D) tercetak di dalam kalimat soal.
+    function shouldShuffleOptions(sectionKey, q) {
+      if (sectionKey === "reading") return true;
+      if (sectionKey === "structure" && q.no <= 15) return true;
+      return false;
+    }
+
+    // ---- Modal privasi & panel verifikasi ----
+    function openPrivacyModal() { document.getElementById("privacyModal").classList.remove("hidden"); }
+    function closePrivacyModal() { document.getElementById("privacyModal").classList.add("hidden"); }
+    function toggleVerifyPanel() {
+      const panel = document.getElementById("verifyPanel");
+      panel.classList.toggle("hidden");
+      if (!panel.classList.contains("hidden")) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    async function handleVerifyCertificate(e) {
+      if (e) e.preventDefault();
+      const code = document.getElementById("inputVerifyCode").value.trim().toUpperCase();
+      const box = document.getElementById("verifyResult");
+      const btn = document.getElementById("btnVerifyCert");
+      if (!code) return;
+      box.classList.remove("hidden");
+      box.className = "text-xs rounded-lg p-4 border bg-blue-50 text-blue-900 border-blue-200";
+      box.textContent = "Memeriksa kode ke server ULES...";
+      btn.disabled = true;
+      try {
+        const res = await callApi({ action: "verifyCertificate", code });
+        if (res && res.success && res.certificate) {
+          const c = res.certificate;
+          box.className = "text-xs rounded-lg p-4 border bg-emerald-50 text-emerald-900 border-emerald-200 space-y-1";
+          box.innerHTML = "";
+          const title = document.createElement("p");
+          title.className = "font-extrabold text-sm";
+          title.textContent = "✓ Sertifikat terverifikasi";
+          box.appendChild(title);
+          [
+            ["Nama peserta", c.nama], ["No. registrasi", c.regNo], ["Instansi", c.instansi],
+            ["Skor Listening", c.listeningScore], ["Skor Structure", c.structureScore],
+            ["Skor Reading", c.readingScore], ["Total skor prediksi", c.totalScore],
+            ["Tanggal tes", c.examDate || c.tanggal]
+          ].forEach(([label, value]) => {
+            if (value === undefined || value === null || value === "") return;
+            const row = document.createElement("p");
+            row.textContent = `${label}: ${value}`;
+            box.appendChild(row);
+          });
+        } else if (res && res.success === false && res.message) {
+          box.className = "text-xs rounded-lg p-4 border bg-red-50 text-red-900 border-red-200";
+          box.textContent = res.message;
+        } else {
+          throw new Error("endpoint tidak dikenal");
+        }
+      } catch (err) {
+        box.className = "text-xs rounded-lg p-4 border bg-amber-50 text-amber-900 border-amber-200";
+        box.textContent = "Verifikasi online belum aktif di server ULES atau koneksi bermasalah. Untuk memeriksa keaslian sertifikat, hubungi admin ULES (WhatsApp 0852-5588-9883 / ulesplp@gmail.com) dengan menyebutkan kode verifikasi tersebut.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
 
     // Peringatan jika peserta mencoba me-refresh/menutup halaman saat ujian aktif
     window.addEventListener("beforeunload", (e) => {
@@ -365,7 +762,33 @@
     // Inisialisasi data jadwal & pengaturan saat halaman dimuat
     document.addEventListener("DOMContentLoaded", () => {
       loadInitialPortalData();
+      showResumeBannerIfAny();
+      showPendingResultIfAny();
+      applySavedFontSize();
+      updateConnectionIndicators();
+      // Tautan QR sertifikat: ?verify=KODE
+      const verifyCode = new URLSearchParams(window.location.search).get("verify");
+      if (verifyCode) {
+        document.getElementById("verifyPanel").classList.remove("hidden");
+        document.getElementById("inputVerifyCode").value = verifyCode.toUpperCase();
+        handleVerifyCertificate(null);
+      }
     });
+    window.addEventListener("online", updateConnectionIndicators);
+    window.addEventListener("offline", updateConnectionIndicators);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && isExamInProgress) tickTimer();
+    });
+    function updateConnectionIndicators() {
+      const online = navigator.onLine;
+      const pre = document.getElementById("preTestConn");
+      if (pre) pre.textContent = online ? "Online ✓" : "Offline — periksa koneksi Anda";
+      const bar = document.getElementById("toolbarConn");
+      if (bar) {
+        bar.textContent = online ? "● Online" : "● Offline (jawaban tetap tersimpan di perangkat)";
+        bar.className = online ? "font-bold text-emerald-700" : "font-bold text-red-700";
+      }
+    }
 
     async function callApi(payload) {
       const res = await fetch(APPS_SCRIPT_URL, {
@@ -476,7 +899,9 @@
         email: document.getElementById("regEmail").value.trim(),
         instansi: document.getElementById("regInstansi").value.trim(),
         jadwalId: selectEl.value,
-        jadwal: selectedOpt ? selectedOpt.dataset.label : ""
+        jadwal: selectedOpt ? selectedOpt.dataset.label : "",
+        privacyConsent: document.getElementById("regPrivacyConsent").checked,
+        privacyConsentAt: new Date().toISOString()
       };
 
       try {
@@ -511,13 +936,19 @@
       try {
         const res = await callApi({ action: "verifyToken", regNo });
         if (res.success) {
-          if (typeof TOEFL_EXAM_DATA === "undefined" || typeof calculateTOEFLScores !== "function") {
+          if (typeof TOEFL_EXAM_DATA === "undefined") {
             errBox.textContent = "File bank soal (questions.js) gagal dimuat. Silakan muat ulang (refresh) halaman ini lalu coba lagi.";
             errBox.classList.remove("hidden");
             return;
           }
           activeParticipant = res.participant;
-          startExamSession();
+          resolvePackage(activeParticipant);
+          const saved = loadSavedSession();
+          if (saved && saved.participant.regNo === activeParticipant.regNo) {
+            resumeSavedSession();
+          } else {
+            showPreTest();
+          }
         } else {
           errBox.textContent = res.message;
           errBox.classList.remove("hidden");
@@ -534,20 +965,71 @@
     // =========================================================
     // MESIN UJIAN TOEFL PBT (LISTENING -> STRUCTURE -> READING)
     // =========================================================
-    function startExamSession() {
-      isExamInProgress = true;
+    function showPreTest() {
       document.getElementById("portalView").classList.add("hidden");
+      document.getElementById("preTestView").classList.remove("hidden");
+      document.getElementById("preTestParticipant").textContent =
+        `${activeParticipant.nama} (${activeParticipant.regNo}) • ${activeParticipant.instansi || ""}`;
+      document.getElementById("preTestBrowser").textContent = navigator.userAgent;
+      document.getElementById("preTestScreen").textContent = `${window.screen.width} × ${window.screen.height} px`;
+      document.getElementById("preTestAgree").checked = false;
+      document.getElementById("btnStartExam").disabled = true;
+      updateConnectionIndicators();
+      window.scrollTo({ top: 0 });
+    }
+    function playSpeakerTest() {
+      const status = document.getElementById("speakerTestStatus");
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new Ctx();
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.frequency.value = freq;
+          osc.type = "sine";
+          gain.gain.setValueAtTime(0.0001, ctx.currentTime + i * 0.35);
+          gain.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + i * 0.35 + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.35 + 0.32);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.35);
+          osc.stop(ctx.currentTime + i * 0.35 + 0.35);
+        });
+        status.textContent = "Bunyi tes diputar (3 nada). Jika terdengar jelas, speaker/headset Anda siap. Jika tidak terdengar, periksa volume dan perangkat audio sebelum memulai.";
+      } catch (err) {
+        status.textContent = "Browser tidak dapat memutar bunyi tes. Periksa volume perangkat, lalu coba browser lain (Chrome/Edge/Firefox terbaru) sebelum memulai ujian.";
+      }
+      status.classList.remove("hidden");
+    }
+    function enterFullscreen() {
+      const el = document.documentElement;
+      if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+    }
+    function confirmStartExam() {
+      // Sesi baru: bersihkan sisa sesi lama peserta lain di perangkat ini
+      userAnswers = { listening: {}, structure: {}, reading: {} };
+      flaggedQuestions = { listening: {}, structure: {}, reading: {} };
+      playedAudios = {};
+      audioProgress = {};
+      examStartedAt = Date.now();
+      clearSavedSession();
+      startExamSession(1, null);
+    }
+    function startExamSession(startSection, savedDeadline) {
+      isExamInProgress = true;
+      advancingSection = false;
+      document.getElementById("portalView").classList.add("hidden");
+      document.getElementById("preTestView").classList.add("hidden");
       document.getElementById("backToPortfolioLink").classList.add("hidden");
       document.getElementById("examHeaderStatus").classList.remove("hidden");
       document.getElementById("examHeaderStatus").classList.add("flex");
       document.getElementById("headerParticipantName").textContent = activeParticipant.nama;
       document.getElementById("headerParticipantReg").textContent = activeParticipant.regNo;
-
       document.getElementById("examRoomView").classList.remove("hidden");
-      loadSection(1);
+      updateConnectionIndicators();
+      loadSection(startSection || 1, savedDeadline || null);
     }
 
-    function loadSection(secNum) {
+    function loadSection(secNum, savedDeadline) {
       currentSection = secNum;
       window.scrollTo({ top: 0, behavior: "smooth" });
 
@@ -568,11 +1050,11 @@
 
       if (secNum === 1) {
         // LISTENING
-        const secData = TOEFL_EXAM_DATA.listening;
+        const secData = getExamData().listening;
         document.getElementById("sectionTitle").textContent = secData.title;
         document.getElementById("sectionDirections").textContent = secData.directions;
         document.getElementById("btnNextSection").textContent = "Selesai Listening → Lanjut ke Section 2 (Structure)";
-        startTimer(secData.durationMinutes * 60);
+        startSectionTimer(secData.durationMinutes * 60, savedDeadline);
 
         secData.audioBlocks.forEach(block => {
           const blockCard = document.createElement("div");
@@ -588,8 +1070,10 @@
                 <span id="status-${block.id}" class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-amber-100 text-amber-800">Siap Diputar (1x Kesempatan)</span>
               </div>
               <p class="text-xs text-slate-600 mb-3">${block.instruction}</p>
-              <audio id="player-${block.id}" controls controlsList="nodownload noplaybackrate" class="w-full h-10"
+              <audio id="player-${block.id}" controls controlsList="nodownload noplaybackrate" class="w-full h-10" preload="metadata"
                 onplay="handleAudioPlay('${block.id}')"
+                ontimeupdate="handleAudioTimeUpdate('${block.id}')"
+                onseeking="handleAudioSeeking('${block.id}')"
                 onended="handleAudioEnded('${block.id}')">
                 <source src="${directAudioSrc}" type="audio/mpeg">
               </audio>
@@ -607,14 +1091,15 @@
           });
 
           container.appendChild(blockCard);
+          restoreAudioState(block.id);
         });
       } else if (secNum === 2) {
         // STRUCTURE & WRITTEN EXPRESSION
-        const secData = TOEFL_EXAM_DATA.structure;
+        const secData = getExamData().structure;
         document.getElementById("sectionTitle").textContent = secData.title;
         document.getElementById("sectionDirections").textContent = secData.directions;
         document.getElementById("btnNextSection").textContent = "Selesai Structure → Lanjut ke Section 3 (Reading)";
-        startTimer(secData.durationMinutes * 60);
+        startSectionTimer(secData.durationMinutes * 60, savedDeadline);
 
         const part1Header = document.createElement("div");
         part1Header.className = "bg-slate-800 text-white px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider";
@@ -635,11 +1120,11 @@
         });
       } else if (secNum === 3) {
         // READING COMPREHENSION (SPLIT SCREEN PER PASSAGE)
-        const secData = TOEFL_EXAM_DATA.reading;
+        const secData = getExamData().reading;
         document.getElementById("sectionTitle").textContent = secData.title;
         document.getElementById("sectionDirections").textContent = secData.directions;
         document.getElementById("btnNextSection").textContent = "Selesai & Kirim Seluruh Jawaban Ujian ✓";
-        startTimer(secData.durationMinutes * 60);
+        startSectionTimer(secData.durationMinutes * 60, savedDeadline);
 
         secData.passages.forEach(passage => {
           const wrapper = document.createElement("div");
@@ -670,40 +1155,133 @@
         });
       }
 
+      currentQuestionNo = null;
+      renderNavigator();
       updateAnsweredCounter();
+      saveSession();
+      // Jika batas waktu bagian ini sudah lewat (mis. halaman dibuka kembali
+      // setelah waktu habis), timer langsung memajukan ke bagian berikutnya.
+      tickTimer();
     }
 
     function renderQuestionCard(sectionKey, q) {
       const card = document.createElement("div");
-      card.className = "p-4 rounded-xl border border-slate-200 bg-slate-50/50 hover:border-blue-300 transition";
+      card.className = "qcard p-4 rounded-xl border border-slate-200 bg-slate-50/50 hover:border-blue-300 transition";
+      card.id = `q-${sectionKey}-${q.no}`;
 
       const letters = ["A", "B", "C", "D"];
+      const flagged = !!(flaggedQuestions[sectionKey] && flaggedQuestions[sectionKey][q.no]);
       const promptHtml = q.htmlPrompt
         ? `<p class="text-sm text-slate-900 font-medium mb-3 leading-relaxed"><span class="font-extrabold text-[#0F1E3D] mr-1.5">${q.no}.</span> ${q.htmlPrompt}</p>`
         : q.prompt
         ? `<p class="text-sm text-slate-900 font-medium mb-3 leading-relaxed"><span class="font-extrabold text-[#0F1E3D] mr-1.5">${q.no}.</span> ${q.prompt}</p>`
         : `<p class="text-xs font-extrabold text-[#0F1E3D] mb-2">Question ${q.no}</p>`;
 
-      const optionsHtml = q.options.map((optText, idx) => {
-        const letter = letters[idx];
-        const checked = userAnswers[sectionKey][q.no] === letter ? "checked" : "";
+      // Urutan tampil opsi dapat diacak per peserta; nilai yang disimpan
+      // tetap huruf asli bank soal agar penilaian tidak berubah.
+      const order = shouldShuffleOptions(sectionKey, q)
+        ? seededPermutation(`${activeParticipant ? activeParticipant.regNo : "guest"}|${activePackageId}|${sectionKey}|${q.no}`, q.options.length)
+        : q.options.map((_, i) => i);
+      const optionsHtml = order.map((origIdx, displayIdx) => {
+        const originalLetter = letters[origIdx];
+        const displayLetter = letters[displayIdx];
+        const checked = userAnswers[sectionKey][q.no] === originalLetter ? "checked" : "";
         return `
           <label class="flex items-start gap-2.5 p-2 rounded-lg border border-transparent hover:bg-white hover:border-slate-200 cursor-pointer text-sm">
-            <input type="radio" name="${sectionKey}_q_${q.no}" value="${letter}" ${checked}
-              onchange="recordAnswer('${sectionKey}', ${q.no}, '${letter}')"
+            <input type="radio" name="${sectionKey}_q_${q.no}" value="${originalLetter}" ${checked}
+              onchange="recordAnswer('${sectionKey}', ${q.no}, '${originalLetter}')"
               class="mt-1 accent-[#0F1E3D]">
-            <span><strong class="text-slate-700">(${letter})</strong> ${optText}</span>
+            <span><strong class="text-slate-700">(${displayLetter})</strong> ${q.options[origIdx]}</span>
           </label>
         `;
       }).join("");
 
-      card.innerHTML = `${promptHtml}<div class="space-y-1">${optionsHtml}</div>`;
+      card.innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex-1">${promptHtml}</div>
+          <button type="button" id="flag-${sectionKey}-${q.no}" onclick="toggleFlag('${sectionKey}', ${q.no})"
+            class="shrink-0 px-2.5 py-1 rounded-md text-[11px] font-bold border transition ${flagged ? "bg-amber-100 text-amber-800 border-amber-500" : "bg-white text-slate-500 border-slate-300 hover:border-amber-400"}">
+            ${flagged ? "⚑ Ragu-ragu" : "⚐ Tandai ragu"}
+          </button>
+        </div>
+        <div class="space-y-1">${optionsHtml}</div>`;
+      card.addEventListener("click", () => setCurrentQuestion(q.no));
       return card;
+    }
+
+    function toggleFlag(sectionKey, qNo) {
+      if (!flaggedQuestions[sectionKey]) flaggedQuestions[sectionKey] = {};
+      if (flaggedQuestions[sectionKey][qNo]) delete flaggedQuestions[sectionKey][qNo];
+      else flaggedQuestions[sectionKey][qNo] = true;
+      const btn = document.getElementById(`flag-${sectionKey}-${qNo}`);
+      if (btn) {
+        const flagged = !!flaggedQuestions[sectionKey][qNo];
+        btn.className = `shrink-0 px-2.5 py-1 rounded-md text-[11px] font-bold border transition ${flagged ? "bg-amber-100 text-amber-800 border-amber-500" : "bg-white text-slate-500 border-slate-300 hover:border-amber-400"}`;
+        btn.textContent = flagged ? "⚑ Ragu-ragu" : "⚐ Tandai ragu";
+      }
+      renderNavigator();
+      saveSession();
+    }
+
+    // ---- Navigator soal & ukuran huruf (Prioritas 2) ----
+    function toggleNavigator() {
+      document.getElementById("questionNavigator").classList.toggle("hidden");
+      renderNavigator();
+    }
+    function renderNavigator() {
+      const grid = document.getElementById("navigatorGrid");
+      if (!grid) return;
+      const key = SECTION_KEYS[currentSection];
+      const total = SECTION_TOTALS[currentSection];
+      grid.innerHTML = "";
+      for (let no = 1; no <= total; no++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = no;
+        btn.className = "nav-btn"
+          + (userAnswers[key][no] ? " nav-answered" : "")
+          + (flaggedQuestions[key] && flaggedQuestions[key][no] ? " nav-flagged" : "")
+          + (currentQuestionNo === no ? " nav-current" : "");
+        btn.title = `Soal ${no}` + (userAnswers[key][no] ? " — terjawab" : " — belum dijawab") + (flaggedQuestions[key] && flaggedQuestions[key][no] ? ", ragu-ragu" : "");
+        btn.onclick = () => jumpToQuestion(no);
+        grid.appendChild(btn);
+      }
+    }
+    function setCurrentQuestion(no) {
+      currentQuestionNo = no;
+      document.querySelectorAll(".qcard.q-current").forEach(el => el.classList.remove("q-current"));
+      const key = SECTION_KEYS[currentSection];
+      const card = document.getElementById(`q-${key}-${no}`);
+      if (card) card.classList.add("q-current");
+      renderNavigator();
+    }
+    function jumpToQuestion(no) {
+      const key = SECTION_KEYS[currentSection];
+      const card = document.getElementById(`q-${key}-${no}`);
+      if (!card) return;
+      setCurrentQuestion(no);
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    const FONT_SIZES = ["small", "normal", "large", "xlarge"];
+    function applySavedFontSize() {
+      let saved = "normal";
+      try { saved = localStorage.getItem(FONT_KEY) || "normal"; } catch (err) {}
+      if (!FONT_SIZES.includes(saved)) saved = "normal";
+      const container = document.getElementById("examContentContainer");
+      if (container) container.dataset.font = saved;
+    }
+    function changeFontSize(delta) {
+      const container = document.getElementById("examContentContainer");
+      const idx = Math.min(FONT_SIZES.length - 1, Math.max(0, FONT_SIZES.indexOf(container.dataset.font || "normal") + delta));
+      container.dataset.font = FONT_SIZES[idx];
+      try { localStorage.setItem(FONT_KEY, FONT_SIZES[idx]); } catch (err) {}
     }
 
     function recordAnswer(sectionKey, qNo, letter) {
       userAnswers[sectionKey][qNo] = letter;
+      setCurrentQuestion(qNo);
       updateAnsweredCounter();
+      saveSession();
     }
 
     function updateAnsweredCounter() {
@@ -711,15 +1289,45 @@
       const [key, total] = map[currentSection];
       const count = Object.keys(userAnswers[key]).length;
       document.getElementById("answeredCounter").textContent = `${count} / ${total}`;
+      const toolbar = document.getElementById("toolbarAnswered");
+      if (toolbar) toolbar.textContent = `${count} / ${total}`;
     }
 
+    function lockAudioPlayer(blockId) {
+      const player = document.getElementById(`player-${blockId}`);
+      const statusEl = document.getElementById(`status-${blockId}`);
+      if (player) {
+        player.pause();
+        player.removeAttribute("controls");
+        player.classList.add("opacity-50", "pointer-events-none");
+      }
+      if (statusEl) {
+        statusEl.textContent = "Selesai Diputar (Terkunci)";
+        statusEl.className = "text-[11px] font-bold px-2.5 py-0.5 rounded bg-slate-200 text-slate-600";
+      }
+    }
+    function restoreAudioState(blockId) {
+      if (playedAudios[blockId]) { lockAudioPlayer(blockId); return; }
+      const player = document.getElementById(`player-${blockId}`);
+      const furthest = audioProgress[blockId] || 0;
+      if (player && furthest > 1) {
+        const statusEl = document.getElementById(`status-${blockId}`);
+        if (statusEl) {
+          statusEl.textContent = "Terputus di tengah — lanjutkan dari posisi terakhir";
+          statusEl.className = "text-[11px] font-bold px-2.5 py-0.5 rounded bg-amber-100 text-amber-800";
+        }
+        player.addEventListener("loadedmetadata", () => {
+          restoringAudio[blockId] = true;
+          try { player.currentTime = Math.min(furthest, Math.max(0, (player.duration || furthest) - 0.5)); } catch (err) {}
+          setTimeout(() => { restoringAudio[blockId] = false; }, 600);
+        }, { once: true });
+      }
+    }
     function handleAudioPlay(blockId) {
       const player = document.getElementById(`player-${blockId}`);
       if (playedAudios[blockId]) {
-        if (player) {
-          player.pause();
-          player.currentTime = 0;
-        }
+        if (player) player.pause();
+        lockAudioPlayer(blockId);
         return;
       }
       const statusEl = document.getElementById(`status-${blockId}`);
@@ -728,124 +1336,177 @@
         statusEl.className = "text-[11px] font-bold px-2.5 py-0.5 rounded bg-blue-600 text-white";
       }
     }
-
+    let lastAudioSaveAt = 0;
+    function handleAudioTimeUpdate(blockId) {
+      const player = document.getElementById(`player-${blockId}`);
+      if (!player || playedAudios[blockId]) return;
+      const furthest = audioProgress[blockId] || 0;
+      if (player.currentTime > furthest) {
+        audioProgress[blockId] = player.currentTime;
+        const now = Date.now();
+        if (now - lastAudioSaveAt > 3000) { lastAudioSaveAt = now; saveSession(); }
+      }
+    }
+    function handleAudioSeeking(blockId) {
+      // Anti-seek: posisi tidak boleh digeser maju/mundur dari titik terjauh yang sudah didengar.
+      if (restoringAudio[blockId] || playedAudios[blockId]) return;
+      const player = document.getElementById(`player-${blockId}`);
+      if (!player) return;
+      const furthest = audioProgress[blockId] || 0;
+      if (Math.abs(player.currentTime - furthest) > 1.5) {
+        restoringAudio[blockId] = true;
+        try { player.currentTime = furthest; } catch (err) {}
+        setTimeout(() => { restoringAudio[blockId] = false; }, 300);
+      }
+    }
     function handleAudioEnded(blockId) {
       playedAudios[blockId] = true;
-      const player = document.getElementById(`player-${blockId}`);
-      const statusEl = document.getElementById(`status-${blockId}`);
-      if (player) {
-        player.pause();
-        player.currentTime = 0;
-        player.classList.add("opacity-50", "pointer-events-none");
-      }
-      if (statusEl) {
-        statusEl.textContent = "Selesai Diputar (Terkunci)";
-        statusEl.className = "text-[11px] font-bold px-2.5 py-0.5 rounded bg-slate-200 text-slate-600";
-      }
+      lockAudioPlayer(blockId);
+      saveSession();
     }
 
-    function startTimer(seconds) {
+    // Timer berbasis batas waktu absolut (deadline timestamp): akurat walau
+    // tab di latar belakang, dan sisa waktu pulih apa adanya setelah refresh.
+    function startSectionTimer(seconds, savedDeadline) {
       clearInterval(timerInterval);
-      remainingSeconds = seconds;
+      sectionDeadline = savedDeadline && savedDeadline > 0 ? savedDeadline : Date.now() + seconds * 1000;
       renderTimerText();
-
-      timerInterval = setInterval(() => {
-        remainingSeconds--;
-        renderTimerText();
-        if (remainingSeconds <= 0) {
-          clearInterval(timerInterval);
-          alert("Waktu untuk bagian ini telah habis. Sistem otomatis melanjutkan.");
-          advanceSection();
-        }
-      }, 1000);
+      timerInterval = setInterval(tickTimer, 250);
     }
-
+    function remainingMs() {
+      return sectionDeadline ? sectionDeadline - Date.now() : 0;
+    }
+    function tickTimer() {
+      if (!isExamInProgress || !sectionDeadline) return;
+      renderTimerText();
+      if (remainingMs() <= 0 && !advancingSection) {
+        advancingSection = true;
+        clearInterval(timerInterval);
+        alert("Waktu untuk bagian ini telah habis. Sistem otomatis melanjutkan.");
+        advanceSection();
+      }
+    }
     function renderTimerText() {
-      const mins = Math.floor(Math.max(0, remainingSeconds) / 60);
-      const secs = Math.max(0, remainingSeconds) % 60;
-      document.getElementById("timerDisplay").textContent =
-        `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      const totalSecs = Math.max(0, Math.ceil(remainingMs() / 1000));
+      const mins = Math.floor(totalSecs / 60);
+      const secs = totalSecs % 60;
+      const text = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      document.getElementById("timerDisplay").textContent = text;
+      const toolbar = document.getElementById("toolbarTimer");
+      if (toolbar) {
+        toolbar.textContent = text;
+        toolbar.className = totalSecs <= 300
+          ? "font-mono text-base text-red-700"
+          : "font-mono text-base text-amber-700";
+      }
     }
 
     function confirmNextSection() {
-      const msg = currentSection < 3
+      const key = SECTION_KEYS[currentSection];
+      const total = SECTION_TOTALS[currentSection];
+      const unanswered = [];
+      const flagged = [];
+      for (let no = 1; no <= total; no++) {
+        if (!userAnswers[key][no]) unanswered.push(no);
+        else if (flaggedQuestions[key] && flaggedQuestions[key][no]) flagged.push(no);
+      }
+      let msg = currentSection < 3
         ? "Apakah Anda yakin ingin mengakhiri bagian ini dan lanjut ke bagian berikutnya? Anda tidak dapat kembali ke bagian sebelumnya."
         : "Apakah Anda yakin ingin menyelesaikan ujian dan mengirimkan seluruh jawaban sekarang?";
+      if (unanswered.length) {
+        msg = `PERINGATAN: ${unanswered.length} soal BELUM dijawab pada bagian ini: nomor ${unanswered.join(", ")}.\n\n` + msg;
+      }
+      if (flagged.length) {
+        msg += `\n\nSoal yang Anda tandai ragu-ragu: nomor ${flagged.join(", ")}.`;
+      }
       if (confirm(msg)) {
+        advancingSection = true;
         advanceSection();
       }
     }
 
     function advanceSection() {
+      advancingSection = false;
       if (currentSection === 1) {
-        loadSection(2);
+        loadSection(2, null);
       } else if (currentSection === 2) {
-        loadSection(3);
+        loadSection(3, null);
       } else {
         finishAndGradeExam();
       }
     }
 
+    // Penilaian resmi dilakukan SERVER (Code.gs v3.0). Klien hanya mengirim
+    // jawaban mentah; kunci jawaban tidak ada lagi di questions.js publik.
+    function renderResultPlaceholder() {
+      document.getElementById("resParticipantMeta").textContent =
+        `${activeParticipant.nama} (${activeParticipant.regNo}) \u2022 ${activeParticipant.instansi}`;
+      document.getElementById("resTotalScore").textContent = "\u2014";
+      ["resListeningScore", "resStructureScore", "resReadingScore"].forEach(id => {
+        document.getElementById(id).textContent = "\u2014";
+      });
+      ["resListeningRaw", "resStructureRaw", "resReadingRaw"].forEach(id => {
+        document.getElementById(id).textContent = "Menunggu penilaian server";
+      });
+      document.getElementById("certVerifyCode").textContent = "Menunggu server";
+      document.getElementById("certVerifyUrl").textContent = "";
+      document.getElementById("certQrImg").removeAttribute("src");
+      const waGeneric =
+        `Halo Admin Universal London English School (ULES),\n\n` +
+        `Saya telah menyelesaikan *TOEFL\u00ae PBT Prediction Test* (No. Registrasi: ${activeParticipant.regNo}, Nama: ${activeParticipant.nama}) dan memohon penerbitan sertifikat. Skor resmi saya menunggu hasil penilaian server. Terima kasih.`;
+      document.getElementById("btnCertConfirmWa").href =
+        `https://api.whatsapp.com/send?phone=6285255889883&text=${encodeURIComponent(waGeneric)}`;
+    }
+
+    function applyServerResult(res) {
+      const raw = res.raw || {};
+      document.getElementById("resTotalScore").textContent = res.totalScore;
+      document.getElementById("resListeningScore").textContent = res.listeningScore;
+      document.getElementById("resListeningRaw").textContent = raw.listening !== undefined ? `Benar: ${raw.listening} / 50` : "";
+      document.getElementById("resStructureScore").textContent = res.structureScore;
+      document.getElementById("resStructureRaw").textContent = raw.structure !== undefined ? `Benar: ${raw.structure} / 40` : "";
+      document.getElementById("resReadingScore").textContent = res.readingScore;
+      document.getElementById("resReadingRaw").textContent = raw.reading !== undefined ? `Benar: ${raw.reading} / 50` : "";
+      const certCode = res.certCode || "-";
+      const verifyUrl = `https://toefl.dedibae.my.id/?verify=${encodeURIComponent(certCode)}`;
+      document.getElementById("certVerifyCode").textContent = certCode;
+      document.getElementById("certVerifyUrl").textContent = verifyUrl;
+      document.getElementById("certQrImg").src =
+        `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=${encodeURIComponent(verifyUrl)}`;
+      const waMessage =
+        `Halo Admin Universal London English School (ULES),\n\n` +
+        `Saya telah menyelesaikan *TOEFL\u00ae PBT Prediction Test* dan memohon penerbitan sertifikat resmi dengan rincian berikut:\n\n` +
+        `\u2022 *No. Registrasi / Token:* ${activeParticipant.regNo}\n` +
+        `\u2022 *Nama Lengkap:* ${activeParticipant.nama}\n` +
+        `\u2022 *Asal Instansi:* ${activeParticipant.instansi}\n` +
+        `\u2022 *Skor Listening:* ${res.listeningScore}${raw.listening !== undefined ? ` (${raw.listening}/50)` : ""}\n` +
+        `\u2022 *Skor Structure:* ${res.structureScore}${raw.structure !== undefined ? ` (${raw.structure}/40)` : ""}\n` +
+        `\u2022 *Skor Reading:* ${res.readingScore}${raw.reading !== undefined ? ` (${raw.reading}/50)` : ""}\n` +
+        `\u2022 *TOTAL SKOR TOEFL PBT:* *${res.totalScore}*\n` +
+        `\u2022 *Kode Verifikasi Sertifikat:* ${certCode}\n\n` +
+        `Terima kasih.`;
+      document.getElementById("btnCertConfirmWa").href =
+        `https://api.whatsapp.com/send?phone=6285255889883&text=${encodeURIComponent(waMessage)}`;
+    }
+
     async function finishAndGradeExam() {
       isExamInProgress = false;
       clearInterval(timerInterval);
+      clearSavedSession();
       document.getElementById("examRoomView").classList.add("hidden");
       document.getElementById("examHeaderStatus").classList.add("hidden");
       document.getElementById("resultView").classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
-
-      // Hitung jawaban benar setiap bagian
-      let rawL = 0;
-      TOEFL_EXAM_DATA.listening.questions.forEach(q => {
-        if (userAnswers.listening[q.no] === q.answer) rawL++;
-      });
-
-      let rawS = 0;
-      TOEFL_EXAM_DATA.structure.questions.forEach(q => {
-        if (userAnswers.structure[q.no] === q.answer) rawS++;
-      });
-
-      let rawR = 0;
-      TOEFL_EXAM_DATA.reading.questions.forEach(q => {
-        if (userAnswers.reading[q.no] === q.answer) rawR++;
-      });
-
-      const scores = calculateTOEFLScores(rawL, rawS, rawR);
-
-      document.getElementById("resParticipantMeta").textContent =
-        `${activeParticipant.nama} (${activeParticipant.regNo}) • ${activeParticipant.instansi}`;
-      document.getElementById("resTotalScore").textContent = scores.total;
-      document.getElementById("resListeningScore").textContent = scores.listening;
-      document.getElementById("resListeningRaw").textContent = `Benar: ${rawL} / 50`;
-      document.getElementById("resStructureScore").textContent = scores.structure;
-      document.getElementById("resStructureRaw").textContent = `Benar: ${rawS} / 40`;
-      document.getElementById("resReadingScore").textContent = scores.reading;
-      document.getElementById("resReadingRaw").textContent = `Benar: ${rawR} / 50`;
-
-      // Susun pesan otomatis konfirmasi sertifikat ke WhatsApp Admin ULES
-      const waMessage =
-        `Halo Admin Universal London English School (ULES),\n\n` +
-        `Saya telah menyelesaikan *TOEFL® PBT Prediction Test* dan memohon penerbitan sertifikat resmi dengan rincian berikut:\n\n` +
-        `• *No. Registrasi / Token:* ${activeParticipant.regNo}\n` +
-        `• *Nama Lengkap:* ${activeParticipant.nama}\n` +
-        `• *Asal Instansi:* ${activeParticipant.instansi}\n` +
-        `• *Skor Listening:* ${scores.listening} (${rawL}/50)\n` +
-        `• *Skor Structure:* ${scores.structure} (${rawS}/40)\n` +
-        `• *Skor Reading:* ${scores.reading} (${rawR}/50)\n` +
-        `• *TOTAL SKOR TOEFL PBT:* *${scores.total}*\n\n` +
-        `Terima kasih.`;
-
-      const waUrl = `https://api.whatsapp.com/send?phone=6285255889883&text=${encodeURIComponent(waMessage)}`;
-      document.getElementById("btnCertConfirmWa").href = waUrl;
-
+      renderResultPlaceholder();
       lastExamPayload = {
         regNo: activeParticipant.regNo,
-        listeningScore: scores.listening,
-        structureScore: scores.structure,
-        readingScore: scores.reading,
-        totalScore: scores.total
+        rawAnswers: JSON.parse(JSON.stringify(userAnswers)),
+        examDate: new Date().toISOString().slice(0, 10),
+        packageId: activePackageId,
+        examStartedAt: examStartedAt ? new Date(examStartedAt).toISOString() : null,
+        examFinishedAt: new Date().toISOString()
       };
-
+      savePendingResult(lastExamPayload);
       await sendExamResultToServer();
     }
 
@@ -853,16 +1514,14 @@
       if (!lastExamPayload) return;
       const statusBox = document.getElementById("saveScoreStatus");
       statusBox.className = "text-xs text-center p-3 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 font-medium";
-      statusBox.textContent = "Menyimpan hasil ujian ke database Universal London English School...";
-
+      statusBox.textContent = "Mengirim jawaban ke server ULES untuk dinilai dan disimpan...";
       try {
-        const res = await callApi({
-          action: "submitExam",
-          data: lastExamPayload
-        });
+        const res = await callApi({ action: "submitExam", data: lastExamPayload });
         if (res.success) {
+          clearPendingResult();
+          applyServerResult(res);
           statusBox.className = "text-xs text-center p-3 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium";
-          statusBox.textContent = "✓ Skor dan status kehadiran Anda telah resmi tersimpan di database Universal London English School (ULES).";
+          statusBox.textContent = "\u2713 Skor resmi dari server dan status kehadiran Anda telah tersimpan di database Universal London English School (ULES).";
         } else {
           statusBox.className = "text-xs text-center p-3 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 font-medium";
           statusBox.textContent = "Peringatan penyimpanan otomatis: " + (res.message || "Gagal menyimpan.");
@@ -870,9 +1529,9 @@
       } catch (err) {
         statusBox.className = "text-xs text-center p-3 rounded-lg bg-red-50 text-red-800 border border-red-200 font-medium space-y-2";
         statusBox.innerHTML = `
-          <p>Koneksi terputus saat menyimpan otomatis. Harap screenshot halaman ini atau klik tombol di bawah untuk mengirim ulang:</p>
+          <p>Koneksi terputus saat mengirim jawaban. Jawaban Anda tersimpan aman di perangkat ini dan skor resmi akan dihitung server setelah terkirim. Klik tombol di bawah untuk mengirim ulang:</p>
           <button type="button" onclick="sendExamResultToServer()" class="px-4 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-lg transition">
-            Coba Kirim Ulang Skor
+            Coba Kirim Ulang Jawaban
           </button>
         `;
       }

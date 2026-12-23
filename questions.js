@@ -1,10 +1,10 @@
 /**
  * ============================================================================
- * BANK SOAL & KONVERSI SKOR TOEFL® PBT PREDICTION TEST (140 SOAL)
+ * BANK SOAL (TANPA KUNCI JAWABAN) TOEFL® PBT PREDICTION TEST (140 SOAL)
  * UNIVERSAL LONDON ENGLISH SCHOOL (ULES) — toefl.dedibae.my.id
  * ============================================================================
- * Disinkronkan 100% dengan schema TOEFL_EXAM_DATA & calculateTOEFLScores()
- * pada index.html.
+ * Kunci jawaban & konversi skor hanya ada di server (Code.gs v3.0);
+ * penilaian resmi dilakukan server dari jawaban mentah peserta.
  */
 
 const TOEFL_EXAM_DATA = {
@@ -74,63 +74,63 @@ const TOEFL_EXAM_DATA = {
       }
     ],
     questions: [
-      { no: 1, options: ["She has an appointment.", "Her problem is complicated.", "She must live somewhere else.", "Her apartment isn't far away."], answer: "C" },
-      { no: 2, options: ["She can use his phone if she wants.", "There's no charge for phone calls.", "His phone is out of order.", "She can call him later if she likes."], answer: "A" },
-      { no: 3, options: ["He couldn't find it.", "It was too hard to solve.", "It was simpler than he'd thought.", "He solved it even though it was hard."], answer: "B" },
-      { no: 4, options: ["He cleaned up after cooking.", "He forgot to put the pots and pans away.", "He was out in a terrible storm.", "He put some plants in the kitchen."], answer: "A" },
-      { no: 5, options: ["He studied forestry in school.", "He worked in a forest.", "He has a lot of books about trees.", "His father taught him."], answer: "D" },
-      { no: 6, options: ["How many pages he must write.", "What Professor Barclay discussed.", "How long the class lasted.", "When the paper is due."], answer: "D" },
-      { no: 7, options: ["She doesn't like any music except classical.", "There is some classical music she doesn't like.", "She likes classical music, but she can't play it.", "Classical music doesn't interest her at all."], answer: "B" },
-      { no: 8, options: ["He was too busy to take it.", "He did well on it.", "He left some questions unanswered on it.", "He took it twice."], answer: "C" },
-      { no: 9, options: ["Breaking the glass.", "Warming the lid.", "Hitting the lid.", "Filling the jar."], answer: "B" },
-      { no: 10, options: ["It was too expensive.", "She bought it at the shop next door.", "It was given to her as a gift.", "She paid very little for it."], answer: "D" },
+      { no: 1, options: ["She has an appointment.", "Her problem is complicated.", "She must live somewhere else.", "Her apartment isn't far away."] },
+      { no: 2, options: ["She can use his phone if she wants.", "There's no charge for phone calls.", "His phone is out of order.", "She can call him later if she likes."] },
+      { no: 3, options: ["He couldn't find it.", "It was too hard to solve.", "It was simpler than he'd thought.", "He solved it even though it was hard."] },
+      { no: 4, options: ["He cleaned up after cooking.", "He forgot to put the pots and pans away.", "He was out in a terrible storm.", "He put some plants in the kitchen."] },
+      { no: 5, options: ["He studied forestry in school.", "He worked in a forest.", "He has a lot of books about trees.", "His father taught him."] },
+      { no: 6, options: ["How many pages he must write.", "What Professor Barclay discussed.", "How long the class lasted.", "When the paper is due."] },
+      { no: 7, options: ["She doesn't like any music except classical.", "There is some classical music she doesn't like.", "She likes classical music, but she can't play it.", "Classical music doesn't interest her at all."] },
+      { no: 8, options: ["He was too busy to take it.", "He did well on it.", "He left some questions unanswered on it.", "He took it twice."] },
+      { no: 9, options: ["Breaking the glass.", "Warming the lid.", "Hitting the lid.", "Filling the jar."] },
+      { no: 10, options: ["It was too expensive.", "She bought it at the shop next door.", "It was given to her as a gift.", "She paid very little for it."] },
 
-      { no: 11, options: ["She doesn't want to discuss the traffic.", "She didn't have to go downtown today.", "She was in the traffic herself.", "She thinks the traffic was better today."], answer: "C" },
-      { no: 12, options: ["The classes aren't interesting.", "Classes have been canceled.", "The weather is pleasant.", "It isn't very sunny today."], answer: "C" },
-      { no: 13, options: ["Gary doesn't need an audio player.", "She wants her audio player back.", "She's glad Gary is finally here.", "Gary can keep her audio player."], answer: "D" },
-      { no: 14, options: ["Stay inside and read it.", "Look in it for advertisements for umbrellas.", "Cover her head with it.", "Throw it away."], answer: "C" },
-      { no: 15, options: ["She originally supported Margaret.", "She can no longer support Ed.", "Ed has dropped out of the race.", "She's not interested in the election."], answer: "A" },
-      { no: 16, options: ["She and her brother painted the apartment.", "Her brother owes her some money.", "Her brother painted the apartment by himself.", "She painted her brother's apartment."], answer: "A" },
-      { no: 17, options: ["Give him a map.", "Cut his hair for him.", "Drive him to the lake.", "Show him another route."], answer: "D" },
-      { no: 18, options: ["Hanging it.", "Buying it.", "Painting it.", "Framing it."], answer: "A" },
-      { no: 19, options: ["Borrow Stephanie's computer.", "Buy her own computer.", "Save some money.", "Stay home and complete her assignment."], answer: "B" },
-      { no: 20, options: ["He doesn't need to practice anymore.", "His team has won a lot of games.", "He doesn't want to play volleyball.", "His team needs to improve."], answer: "D" },
+      { no: 11, options: ["She doesn't want to discuss the traffic.", "She didn't have to go downtown today.", "She was in the traffic herself.", "She thinks the traffic was better today."] },
+      { no: 12, options: ["The classes aren't interesting.", "Classes have been canceled.", "The weather is pleasant.", "It isn't very sunny today."] },
+      { no: 13, options: ["Gary doesn't need an audio player.", "She wants her audio player back.", "She's glad Gary is finally here.", "Gary can keep her audio player."] },
+      { no: 14, options: ["Stay inside and read it.", "Look in it for advertisements for umbrellas.", "Cover her head with it.", "Throw it away."] },
+      { no: 15, options: ["She originally supported Margaret.", "She can no longer support Ed.", "Ed has dropped out of the race.", "She's not interested in the election."] },
+      { no: 16, options: ["She and her brother painted the apartment.", "Her brother owes her some money.", "Her brother painted the apartment by himself.", "She painted her brother's apartment."] },
+      { no: 17, options: ["Give him a map.", "Cut his hair for him.", "Drive him to the lake.", "Show him another route."] },
+      { no: 18, options: ["Hanging it.", "Buying it.", "Painting it.", "Framing it."] },
+      { no: 19, options: ["Borrow Stephanie's computer.", "Buy her own computer.", "Save some money.", "Stay home and complete her assignment."] },
+      { no: 20, options: ["He doesn't need to practice anymore.", "His team has won a lot of games.", "He doesn't want to play volleyball.", "His team needs to improve."] },
 
-      { no: 21, options: ["She seems to be feeling better.", "She has quite an imagination.", "She takes beautiful pictures.", "She's too sick to go out."], answer: "A" },
-      { no: 22, options: ["Lou has been here once before.", "They'll start when Lou arrives.", "Lou has already started.", "Everyone is getting hungry."], answer: "B" },
-      { no: 23, options: ["She thinks they're reasonably priced.", "She doesn't like them at all.", "She'd buy them if she had enough money.", "She doesn't need them, but she still likes them."], answer: "B" },
-      { no: 24, options: ["To improve his game quickly.", "To take more lessons.", "To train with a professional.", "To teach people to play tennis."], answer: "A" },
-      { no: 25, options: ["Wrap the present.", "Play a game.", "Point out a problem.", "End the discussion."], answer: "D" },
-      { no: 26, options: ["He wants to buy some books.", "Two of the books are the same.", "He needs some matches.", "The couple is a good match."], answer: "C" },
-      { no: 27, options: ["Neither street goes downtown.", "California Street is better than Oak Street.", "There's not enough time to go downtown.", "He can take either street."], answer: "D" },
-      { no: 28, options: ["It was hard to hear.", "It wasn't true.", "It was surprising.", "It wasn't very interesting."], answer: "C" },
-      { no: 29, options: ["The handle on the suitcase is broken.", "His hands are already full.", "The luggage is too heavy for him.", "He'll be happy to help."], answer: "B" },
-      { no: 30, options: ["She had to prepare for an exam.", "She'd passed the physics test.", "She was going camping.", "She'd dropped the physics class."], answer: "A" },
+      { no: 21, options: ["She seems to be feeling better.", "She has quite an imagination.", "She takes beautiful pictures.", "She's too sick to go out."] },
+      { no: 22, options: ["Lou has been here once before.", "They'll start when Lou arrives.", "Lou has already started.", "Everyone is getting hungry."] },
+      { no: 23, options: ["She thinks they're reasonably priced.", "She doesn't like them at all.", "She'd buy them if she had enough money.", "She doesn't need them, but she still likes them."] },
+      { no: 24, options: ["To improve his game quickly.", "To take more lessons.", "To train with a professional.", "To teach people to play tennis."] },
+      { no: 25, options: ["Wrap the present.", "Play a game.", "Point out a problem.", "End the discussion."] },
+      { no: 26, options: ["He wants to buy some books.", "Two of the books are the same.", "He needs some matches.", "The couple is a good match."] },
+      { no: 27, options: ["Neither street goes downtown.", "California Street is better than Oak Street.", "There's not enough time to go downtown.", "He can take either street."] },
+      { no: 28, options: ["It was hard to hear.", "It wasn't true.", "It was surprising.", "It wasn't very interesting."] },
+      { no: 29, options: ["The handle on the suitcase is broken.", "His hands are already full.", "The luggage is too heavy for him.", "He'll be happy to help."] },
+      { no: 30, options: ["She had to prepare for an exam.", "She'd passed the physics test.", "She was going camping.", "She'd dropped the physics class."] },
 
-      { no: 31, options: ["They are both studying social anthropology.", "Both of them are going to the museum on Saturday.", "They both have the same teacher.", "Both of them have studied anthropology before."], answer: "C" },
-      { no: 32, options: ["In the morning.", "In the afternoon.", "In the evening.", "Only on Saturdays."], answer: "B" },
-      { no: 33, options: ["Relationships between parents and children.", "The tools used by ancient people.", "Leadership in contemporary society.", "Marriage customs."], answer: "B" },
-      { no: 34, options: ["He found it uninteresting.", "He found it useful.", "He found it fascinating.", "He found it difficult."], answer: "A" },
+      { no: 31, options: ["They are both studying social anthropology.", "Both of them are going to the museum on Saturday.", "They both have the same teacher.", "Both of them have studied anthropology before."] },
+      { no: 32, options: ["In the morning.", "In the afternoon.", "In the evening.", "Only on Saturdays."] },
+      { no: 33, options: ["Relationships between parents and children.", "The tools used by ancient people.", "Leadership in contemporary society.", "Marriage customs."] },
+      { no: 34, options: ["He found it uninteresting.", "He found it useful.", "He found it fascinating.", "He found it difficult."] },
 
-      { no: 35, options: ["At a university.", "At a television station.", "At a newspaper office.", "At a hospital."], answer: "B" },
-      { no: 36, options: ["He needs a well-paying position.", "He was told to by a professor.", "He wants the experience.", "He recently lost another job."], answer: "C" },
-      { no: 37, options: ["Drama.", "Journalism.", "Telecommunications.", "History."], answer: "B" },
-      { no: 38, options: ["Talk to Ms. Wagner immediately on the phone.", "Go to the studio to fill out an application form.", "Mail his resume to the station.", "Apply for a paid position instead."], answer: "B" },
+      { no: 35, options: ["At a university.", "At a television station.", "At a newspaper office.", "At a hospital."] },
+      { no: 36, options: ["He needs a well-paying position.", "He was told to by a professor.", "He wants the experience.", "He recently lost another job."] },
+      { no: 37, options: ["Drama.", "Journalism.", "Telecommunications.", "History."] },
+      { no: 38, options: ["Talk to Ms. Wagner immediately on the phone.", "Go to the studio to fill out an application form.", "Mail his resume to the station.", "Apply for a paid position instead."] },
 
-      { no: 39, options: ["A football game.", "Jet transportation.", "The Hindenburg disaster.", "Lighter-than-air craft."], answer: "D" },
-      { no: 40, options: ["Early twentieth century airships.", "Blimps.", "Jet aircraft.", "Modern airships."], answer: "B" },
-      { no: 41, options: ["The age of zeppelins ended in disaster there.", "It was there that the first blimp was designed.", "Helium was first substituted for hydrogen there.", "It was there that the last zeppelin was built."], answer: "A" },
-      { no: 42, options: ["They would be safer.", "They would use less fuel.", "They would be faster.", "They could fly higher."], answer: "B" },
+      { no: 39, options: ["A football game.", "Jet transportation.", "The Hindenburg disaster.", "Lighter-than-air craft."] },
+      { no: 40, options: ["Early twentieth century airships.", "Blimps.", "Jet aircraft.", "Modern airships."] },
+      { no: 41, options: ["The age of zeppelins ended in disaster there.", "It was there that the first blimp was designed.", "Helium was first substituted for hydrogen there.", "It was there that the last zeppelin was built."] },
+      { no: 42, options: ["They would be safer.", "They would use less fuel.", "They would be faster.", "They could fly higher."] },
 
-      { no: 43, options: ["How clocks are repaired.", "The history and practice of daylight saving time.", "Benjamin Franklin's scientific inventions.", "Energy conservation during World War II."], answer: "B" },
-      { no: 44, options: ["In the spring.", "In the summer.", "In the fall.", "In the winter."], answer: "C" },
-      { no: 45, options: ["As confusing.", "As innovative.", "As amusing.", "As wasteful."], answer: "C" },
-      { no: 46, options: ["To standardize daylight saving time.", "To establish year-round daylight saving time.", "To abolish daylight saving time.", "To shorten daylight saving time."], answer: "A" },
+      { no: 43, options: ["How clocks are repaired.", "The history and practice of daylight saving time.", "Benjamin Franklin's scientific inventions.", "Energy conservation during World War II."] },
+      { no: 44, options: ["In the spring.", "In the summer.", "In the fall.", "In the winter."] },
+      { no: 45, options: ["As confusing.", "As innovative.", "As amusing.", "As wasteful."] },
+      { no: 46, options: ["To standardize daylight saving time.", "To establish year-round daylight saving time.", "To abolish daylight saving time.", "To shorten daylight saving time."] },
 
-      { no: 47, options: ["A program the city is starting.", "The uses of recycled materials.", "A proposed schedule.", "A recent newspaper article."], answer: "A" },
-      { no: 48, options: ["Newspapers.", "Aluminum cans.", "Plastic bottles.", "Glass containers."], answer: "C" },
-      { no: 49, options: ["The north.", "The east.", "The south.", "The central."], answer: "D" },
-      { no: 50, options: ["Look in the local newspaper.", "Keep listening to the radio.", "Stop by the recycling center.", "Call the radio station."], answer: "A" }
+      { no: 47, options: ["A program the city is starting.", "The uses of recycled materials.", "A proposed schedule.", "A recent newspaper article."] },
+      { no: 48, options: ["Newspapers.", "Aluminum cans.", "Plastic bottles.", "Glass containers."] },
+      { no: 49, options: ["The north.", "The east.", "The south.", "The central."] },
+      { no: 50, options: ["Look in the local newspaper.", "Keep listening to the radio.", "Stop by the recycling center.", "Call the radio station."] }
     ]
   },
 
@@ -143,48 +143,48 @@ const TOEFL_EXAM_DATA = {
     durationMinutes: 25,
     questions: [
       // Part A: Incomplete Sentences (1–15)
-      { no: 1, prompt: "___________ team sports require cooperation.", options: ["Of all", "They are", "All", "Why are all"], answer: "C" },
-      { no: 2, prompt: "Anyone who has ever pulled weeds from a garden ___________ roots firmly anchor plants to the soil.", options: ["is well aware of", "is well aware that", "well aware", "well aware that"], answer: "B" },
-      { no: 3, prompt: "Centuries of erosion have exposed ___________ rock surfaces in the Painted Desert of northern Arizona.", options: ["in colors of the rainbow", "colored like a rainbow", "rainbow-colored", "a rainbow's coloring"], answer: "C" },
-      { no: 4, prompt: "The higher the temperature of a molecule, ___________.", options: ["the more energy it has", "than it has more energy", "more energy has it", "it has more energy"], answer: "A" },
-      { no: 5, prompt: "Frontier surgeon Ephraim MacDonald had to perform operations ___________ anesthesia.", options: ["no", "not having", "without", "there wasn't"], answer: "C" },
-      { no: 6, prompt: "___________ young, chimpanzees are easily trained.", options: ["When are", "When", "They are", "When they"], answer: "B" },
-      { no: 7, prompt: "A person of ___________ age may suffer from defects of vision.", options: ["every", "some", "certain", "any"], answer: "D" },
-      { no: 8, prompt: "___________ have settled, one of their first concerns has been to locate an adequate water supply.", options: ["Wherever people", "There are people who", "Whether people", "People"], answer: "A" },
-      { no: 9, prompt: "If a bar magnet is ___________, the two pieces form two complete magnets, each with a north and south pole.", options: ["broken", "broke", "breaking", "break"], answer: "A" },
-      { no: 10, prompt: "The type of plant and animal life living in and around a pond depends on the soil of the pond, ___________, and the pond's location.", options: ["what the quality of the water is", "how is the water quality", "the quality of the water", "what is the water quality"], answer: "C" },
-      { no: 11, prompt: "Clifford Holland, ___________ civil engineer, was in charge of the construction of the first tunnel under the Hudson River.", options: ["he was a", "a", "being a", "who, as a"], answer: "B" },
-      { no: 12, prompt: "___________ parrots are native to tropical regions is untrue.", options: ["That all", "All", "Why all", "Since all"], answer: "A" },
-      { no: 13, prompt: "A major concern among archaeologists today is the preservation of archaeological sites, ___________ are threatened by development.", options: ["of which many", "many of them", "which many", "many of which"], answer: "D" },
-      { no: 14, prompt: "In 1775 Daniel Boone opened the Wilderness Trail and made ___________ the first settlements in Kentucky.", options: ["possibly it was", "as possible", "possible", "it possible"], answer: "C" },
-      { no: 15, prompt: "Rarely ___________ seen far from water.", options: ["spotted turtles", "spotted turtles are", "have spotted turtles", "are spotted turtles"], answer: "D" },
+      { no: 1, prompt: "___________ team sports require cooperation.", options: ["Of all", "They are", "All", "Why are all"] },
+      { no: 2, prompt: "Anyone who has ever pulled weeds from a garden ___________ roots firmly anchor plants to the soil.", options: ["is well aware of", "is well aware that", "well aware", "well aware that"] },
+      { no: 3, prompt: "Centuries of erosion have exposed ___________ rock surfaces in the Painted Desert of northern Arizona.", options: ["in colors of the rainbow", "colored like a rainbow", "rainbow-colored", "a rainbow's coloring"] },
+      { no: 4, prompt: "The higher the temperature of a molecule, ___________.", options: ["the more energy it has", "than it has more energy", "more energy has it", "it has more energy"] },
+      { no: 5, prompt: "Frontier surgeon Ephraim MacDonald had to perform operations ___________ anesthesia.", options: ["no", "not having", "without", "there wasn't"] },
+      { no: 6, prompt: "___________ young, chimpanzees are easily trained.", options: ["When are", "When", "They are", "When they"] },
+      { no: 7, prompt: "A person of ___________ age may suffer from defects of vision.", options: ["every", "some", "certain", "any"] },
+      { no: 8, prompt: "___________ have settled, one of their first concerns has been to locate an adequate water supply.", options: ["Wherever people", "There are people who", "Whether people", "People"] },
+      { no: 9, prompt: "If a bar magnet is ___________, the two pieces form two complete magnets, each with a north and south pole.", options: ["broken", "broke", "breaking", "break"] },
+      { no: 10, prompt: "The type of plant and animal life living in and around a pond depends on the soil of the pond, ___________, and the pond's location.", options: ["what the quality of the water is", "how is the water quality", "the quality of the water", "what is the water quality"] },
+      { no: 11, prompt: "Clifford Holland, ___________ civil engineer, was in charge of the construction of the first tunnel under the Hudson River.", options: ["he was a", "a", "being a", "who, as a"] },
+      { no: 12, prompt: "___________ parrots are native to tropical regions is untrue.", options: ["That all", "All", "Why all", "Since all"] },
+      { no: 13, prompt: "A major concern among archaeologists today is the preservation of archaeological sites, ___________ are threatened by development.", options: ["of which many", "many of them", "which many", "many of which"] },
+      { no: 14, prompt: "In 1775 Daniel Boone opened the Wilderness Trail and made ___________ the first settlements in Kentucky.", options: ["possibly it was", "as possible", "possible", "it possible"] },
+      { no: 15, prompt: "Rarely ___________ seen far from water.", options: ["spotted turtles", "spotted turtles are", "have spotted turtles", "are spotted turtles"] },
 
       // Part B: Written Expression / Error Identification (16–40)
-      { no: 16, htmlPrompt: "Ceramics can be <u>harder</u> (A), <u>light</u> (B), and more <u>resistant</u> (C) to <u>heat than</u> (D) metals.", options: ["harder", "light", "resistant", "heat than"], answer: "B" },
-      { no: 17, htmlPrompt: "Not everyone <u>realizes</u> (A) that the <u>most largest</u> (B) organ of the <u>human</u> (C) body is the <u>skin</u> (D).", options: ["realizes", "most largest", "human", "skin"], answer: "B" },
-      { no: 18, htmlPrompt: "Mold is <u>extremely</u> (A) <u>destruction</u> (B) to <u>books</u> (C) in a <u>library</u> (D).", options: ["extremely", "destruction", "books", "library"], answer: "B" },
-      { no: 19, htmlPrompt: "Sidney Lanier <u>achieved</u> (A) fame <u>both</u> (B) as a <u>poet</u> (C) <u>or</u> (D) as a symphony musician.", options: ["achieved", "both", "poet", "or"], answer: "D" },
-      { no: 20, htmlPrompt: "The <u>horses</u> (A) used <u>play</u> (B) polo are not of any <u>special</u> (C) breed or of any <u>definite</u> (D) size.", options: ["horses", "play", "special", "definite"], answer: "B" },
-      { no: 21, htmlPrompt: "A tapestry <u>consists of</u> (A) a foundation weave, called the warp, <u>which across</u> (B) are passed different <u>colored</u> (C) threads, called the weft, forming <u>decorative</u> (D) patterns.", options: ["consists of", "which across", "colored", "decorative"], answer: "B" },
-      { no: 22, htmlPrompt: "The <u>works</u> (A) of early American woodcarvers had <u>artistic</u> (B) qualities, but these craftsmen probably did not <u>think of</u> (C) <u>them</u> (D) as artists.", options: ["works", "artistic", "think of", "them"], answer: "D" },
-      { no: 23, htmlPrompt: "Perhaps <u>mankind's</u> (A) <u>first</u> (B) important musical <u>influence</u> (C) <u>were</u> (D) the songs of birds.", options: ["mankind's", "first", "influence", "were"], answer: "D" },
-      { no: 24, htmlPrompt: "The techniques of science and <u>magic</u> (A) are quite <u>different</u> (B), but their basic aims—to understand and control nature—<u>they are</u> (C) very <u>similar</u> (D).", options: ["magic", "different", "they are", "similar"], answer: "C" },
-      { no: 25, htmlPrompt: "It was in a cave <u>near</u> (A) Magdalena, New Mexico, <u>when</u> (B) the <u>oldest</u> (C) known ears of cultivated corn were <u>discovered</u> (D).", options: ["near", "when", "oldest", "discovered"], answer: "B" },
-      { no: 26, htmlPrompt: "The fossil remains of <u>much</u> (A) extinct <u>mammals</u> (B) have been <u>found</u> (C) in the tar pits at Rancho La Brea <u>in</u> (D) Los Angeles.", options: ["much", "mammals", "found", "in"], answer: "A" },
-      { no: 27, htmlPrompt: "Sharks <u>can detect</u> (A) <u>minute</u> (B) electrical <u>discharges</u> (C) coming from <u>its</u> (D) prey.", options: ["can detect", "minute", "discharges", "its"], answer: "D" },
-      { no: 28, htmlPrompt: "A dark nebula <u>consists of</u> (A) a cloud of interstellar dust <u>enough dense</u> (B) <u>to obscure</u> (C) the stars <u>beyond it</u> (D).", options: ["consists of", "enough dense", "to obscure", "beyond it"], answer: "B" },
-      { no: 29, htmlPrompt: "<u>Commercially</u> (A) honey is heated and <u>filtered</u> (B) in order to <u>stabilize</u> (C) and clarify <u>it</u> (D).", options: ["Commercially", "filtered", "stabilize", "it"], answer: "A" },
-      { no: 30, htmlPrompt: "The <u>various</u> (A) parts of the body require <u>so</u> (B) different surgical <u>skills</u> (C) that <u>many</u> (D) surgical specialties have developed.", options: ["various", "so", "skills", "many"], answer: "B" },
-      { no: 31, htmlPrompt: "One reason birds <u>have been</u> (A) so successful is <u>because of</u> (B) their <u>able</u> (C) to escape from danger <u>quickly</u> (D).", options: ["have been", "because of", "able", "quickly"], answer: "C" },
-      { no: 32, htmlPrompt: "The <u>wood</u> (A) of the rosewood tree <u>is used</u> (B) to <u>do</u> (C) fine <u>musical</u> (D) instruments.", options: ["wood", "is used", "do", "musical"], answer: "C" },
-      { no: 33, htmlPrompt: "Chemical <u>engineering</u> (A) is based <u>on</u> (B) the <u>principles</u> (C) of physics, <u>chemists</u> (D), and mathematics.", options: ["engineering", "on", "principles", "chemists"], answer: "D" },
-      { no: 34, htmlPrompt: "Ballet performers <u>must be</u> (A) believable <u>actors</u> (B) and actresses as <u>well</u> (C) as <u>experts</u> (D) dancers.", options: ["must be", "actors", "well", "experts"], answer: "D" },
-      { no: 35, htmlPrompt: "Venus, <u>the second</u> (A) planet <u>from</u> (B) the Sun, is <u>exactly almost</u> (C) the <u>same size as</u> (D) the Earth.", options: ["the second", "from", "exactly almost", "same size as"], answer: "C" },
-      { no: 36, htmlPrompt: "P. T. Barnum opened <u>his own</u> (A) circus in 1871 and <u>become</u> (B) the <u>most famous</u> (C) showman of his <u>time</u> (D).", options: ["his own", "become", "most famous", "time"], answer: "B" },
-      { no: 37, htmlPrompt: "The way a child <u>plays with</u> (A) other children <u>reveals</u> (B) <u>a lots</u> (C) about the child's <u>emotional</u> (D) development.", options: ["plays with", "reveals", "a lots", "emotional"], answer: "C" },
-      { no: 38, htmlPrompt: "Sheep <u>have been</u> (A) <u>domesticated</u> (B) <u>for</u> (C) over 5,000 years <u>ago</u> (D).", options: ["have been", "domesticated", "for", "ago"], answer: "D" },
-      { no: 39, htmlPrompt: "Chemical compounds <u>with</u> (A) barium, cobalt, and strontium <u>are</u> (B) responsible <u>to</u> (C) many of the vivid <u>colors</u> (D) in fireworks.", options: ["with", "are", "to", "colors"], answer: "C" },
-      { no: 40, htmlPrompt: "Duke University in North Carolina <u>has</u> (A) an outstanding <u>collecting</u> (B) of documents <u>concerning</u> (C) Southern <u>history</u> (D).", options: ["has", "collecting", "concerning", "history"], answer: "B" }
+      { no: 16, htmlPrompt: "Ceramics can be <u>harder</u> (A), <u>light</u> (B), and more <u>resistant</u> (C) to <u>heat than</u> (D) metals.", options: ["harder", "light", "resistant", "heat than"] },
+      { no: 17, htmlPrompt: "Not everyone <u>realizes</u> (A) that the <u>most largest</u> (B) organ of the <u>human</u> (C) body is the <u>skin</u> (D).", options: ["realizes", "most largest", "human", "skin"] },
+      { no: 18, htmlPrompt: "Mold is <u>extremely</u> (A) <u>destruction</u> (B) to <u>books</u> (C) in a <u>library</u> (D).", options: ["extremely", "destruction", "books", "library"] },
+      { no: 19, htmlPrompt: "Sidney Lanier <u>achieved</u> (A) fame <u>both</u> (B) as a <u>poet</u> (C) <u>or</u> (D) as a symphony musician.", options: ["achieved", "both", "poet", "or"] },
+      { no: 20, htmlPrompt: "The <u>horses</u> (A) used <u>play</u> (B) polo are not of any <u>special</u> (C) breed or of any <u>definite</u> (D) size.", options: ["horses", "play", "special", "definite"] },
+      { no: 21, htmlPrompt: "A tapestry <u>consists of</u> (A) a foundation weave, called the warp, <u>which across</u> (B) are passed different <u>colored</u> (C) threads, called the weft, forming <u>decorative</u> (D) patterns.", options: ["consists of", "which across", "colored", "decorative"] },
+      { no: 22, htmlPrompt: "The <u>works</u> (A) of early American woodcarvers had <u>artistic</u> (B) qualities, but these craftsmen probably did not <u>think of</u> (C) <u>them</u> (D) as artists.", options: ["works", "artistic", "think of", "them"] },
+      { no: 23, htmlPrompt: "Perhaps <u>mankind's</u> (A) <u>first</u> (B) important musical <u>influence</u> (C) <u>were</u> (D) the songs of birds.", options: ["mankind's", "first", "influence", "were"] },
+      { no: 24, htmlPrompt: "The techniques of science and <u>magic</u> (A) are quite <u>different</u> (B), but their basic aims—to understand and control nature—<u>they are</u> (C) very <u>similar</u> (D).", options: ["magic", "different", "they are", "similar"] },
+      { no: 25, htmlPrompt: "It was in a cave <u>near</u> (A) Magdalena, New Mexico, <u>when</u> (B) the <u>oldest</u> (C) known ears of cultivated corn were <u>discovered</u> (D).", options: ["near", "when", "oldest", "discovered"] },
+      { no: 26, htmlPrompt: "The fossil remains of <u>much</u> (A) extinct <u>mammals</u> (B) have been <u>found</u> (C) in the tar pits at Rancho La Brea <u>in</u> (D) Los Angeles.", options: ["much", "mammals", "found", "in"] },
+      { no: 27, htmlPrompt: "Sharks <u>can detect</u> (A) <u>minute</u> (B) electrical <u>discharges</u> (C) coming from <u>its</u> (D) prey.", options: ["can detect", "minute", "discharges", "its"] },
+      { no: 28, htmlPrompt: "A dark nebula <u>consists of</u> (A) a cloud of interstellar dust <u>enough dense</u> (B) <u>to obscure</u> (C) the stars <u>beyond it</u> (D).", options: ["consists of", "enough dense", "to obscure", "beyond it"] },
+      { no: 29, htmlPrompt: "<u>Commercially</u> (A) honey is heated and <u>filtered</u> (B) in order to <u>stabilize</u> (C) and clarify <u>it</u> (D).", options: ["Commercially", "filtered", "stabilize", "it"] },
+      { no: 30, htmlPrompt: "The <u>various</u> (A) parts of the body require <u>so</u> (B) different surgical <u>skills</u> (C) that <u>many</u> (D) surgical specialties have developed.", options: ["various", "so", "skills", "many"] },
+      { no: 31, htmlPrompt: "One reason birds <u>have been</u> (A) so successful is <u>because of</u> (B) their <u>able</u> (C) to escape from danger <u>quickly</u> (D).", options: ["have been", "because of", "able", "quickly"] },
+      { no: 32, htmlPrompt: "The <u>wood</u> (A) of the rosewood tree <u>is used</u> (B) to <u>do</u> (C) fine <u>musical</u> (D) instruments.", options: ["wood", "is used", "do", "musical"] },
+      { no: 33, htmlPrompt: "Chemical <u>engineering</u> (A) is based <u>on</u> (B) the <u>principles</u> (C) of physics, <u>chemists</u> (D), and mathematics.", options: ["engineering", "on", "principles", "chemists"] },
+      { no: 34, htmlPrompt: "Ballet performers <u>must be</u> (A) believable <u>actors</u> (B) and actresses as <u>well</u> (C) as <u>experts</u> (D) dancers.", options: ["must be", "actors", "well", "experts"] },
+      { no: 35, htmlPrompt: "Venus, <u>the second</u> (A) planet <u>from</u> (B) the Sun, is <u>exactly almost</u> (C) the <u>same size as</u> (D) the Earth.", options: ["the second", "from", "exactly almost", "same size as"] },
+      { no: 36, htmlPrompt: "P. T. Barnum opened <u>his own</u> (A) circus in 1871 and <u>become</u> (B) the <u>most famous</u> (C) showman of his <u>time</u> (D).", options: ["his own", "become", "most famous", "time"] },
+      { no: 37, htmlPrompt: "The way a child <u>plays with</u> (A) other children <u>reveals</u> (B) <u>a lots</u> (C) about the child's <u>emotional</u> (D) development.", options: ["plays with", "reveals", "a lots", "emotional"] },
+      { no: 38, htmlPrompt: "Sheep <u>have been</u> (A) <u>domesticated</u> (B) <u>for</u> (C) over 5,000 years <u>ago</u> (D).", options: ["have been", "domesticated", "for", "ago"] },
+      { no: 39, htmlPrompt: "Chemical compounds <u>with</u> (A) barium, cobalt, and strontium <u>are</u> (B) responsible <u>to</u> (C) many of the vivid <u>colors</u> (D) in fireworks.", options: ["with", "are", "to", "colors"] },
+      { no: 40, htmlPrompt: "Duke University in North Carolina <u>has</u> (A) an outstanding <u>collecting</u> (B) of documents <u>concerning</u> (C) Southern <u>history</u> (D).", options: ["has", "collecting", "concerning", "history"] }
     ]
   },
 
@@ -249,97 +249,64 @@ const TOEFL_EXAM_DATA = {
     })(),
     questions: [
       // Passage 1 (1–11)
-      { no: 1, passageId: "passage_1", prompt: "What is the primary purpose of this passage?", options: ["To alert people to the dangers posed by the Sun", "To discuss conditions on Earth in the far future", "To present a theory about red giant stars", "To describe changes that the Sun will go through"], answer: "D" },
-      { no: 2, passageId: "passage_1", prompt: "The word \"fueled\" in line 1 is closest in meaning to", options: ["powered", "bombarded", "created", "propelled"], answer: "A" },
-      { no: 3, passageId: "passage_1", prompt: "The word \"state\" in line 3 is closest in meaning to", options: ["shape", "condition", "location", "size"], answer: "B" },
-      { no: 4, passageId: "passage_1", prompt: "It can be inferred from the passage that the Sun", options: ["is approximately halfway through its life as a yellow dwarf", "has been in existence for 10 billion years", "is rapidly changing in size and brightness", "will continue as a yellow dwarf for another 10 billion years"], answer: "A" },
-      { no: 5, passageId: "passage_1", prompt: "What will probably be the first stage of change as the Sun becomes a red giant?", options: ["Its core will cool off and use less fuel.", "Its surface will become hotter and shrink.", "It will throw off huge amounts of gases.", "Its center will grow smaller and hotter."], answer: "D" },
-      { no: 6, passageId: "passage_1", prompt: "When the Sun becomes a red giant, what will conditions be like on Earth?", options: ["Its atmosphere will freeze and become solid.", "It will be enveloped in the expanding surface of the Sun.", "It will become too hot for life to exist.", "It will be nearly destroyed by nova explosions."], answer: "C" },
-      { no: 7, passageId: "passage_1", prompt: "As a white dwarf, the Sun will be", options: ["the same size as the planet Mercury", "thousands of times smaller than it is today", "around 35 million miles in diameter", "cold and dark"], answer: "B" },
-      { no: 8, passageId: "passage_1", prompt: "According to the passage, which of the following best describes the sequence of stages that the Sun will pass through?", options: ["Yellow dwarf, white dwarf, red giant, black giant", "Red giant, white dwarf, red dwarf, nova explosion", "Yellow dwarf, red giant, white dwarf, black dwarf", "White dwarf, red giant, black dwarf, yellow dwarf"], answer: "C" },
-      { no: 9, passageId: "passage_1", prompt: "The phrase \"throw off\" in line 17 is closest in meaning to", options: ["eject", "burn up", "convert", "let in"], answer: "A" },
-      { no: 10, passageId: "passage_1", prompt: "The word \"there\" in line 23 refers to", options: ["our own planet", "the outer surface of the Sun", "the core of a black dwarf", "the planet Mercury"], answer: "A" },
-      { no: 11, passageId: "passage_1", prompt: "Which of the following best describes the tone of the passage?", options: ["Alarmed", "Pessimistic", "Comic", "Objective"], answer: "D" },
+      { no: 1, passageId: "passage_1", prompt: "What is the primary purpose of this passage?", options: ["To alert people to the dangers posed by the Sun", "To discuss conditions on Earth in the far future", "To present a theory about red giant stars", "To describe changes that the Sun will go through"] },
+      { no: 2, passageId: "passage_1", prompt: "The word \"fueled\" in line 1 is closest in meaning to", options: ["powered", "bombarded", "created", "propelled"] },
+      { no: 3, passageId: "passage_1", prompt: "The word \"state\" in line 3 is closest in meaning to", options: ["shape", "condition", "location", "size"] },
+      { no: 4, passageId: "passage_1", prompt: "It can be inferred from the passage that the Sun", options: ["is approximately halfway through its life as a yellow dwarf", "has been in existence for 10 billion years", "is rapidly changing in size and brightness", "will continue as a yellow dwarf for another 10 billion years"] },
+      { no: 5, passageId: "passage_1", prompt: "What will probably be the first stage of change as the Sun becomes a red giant?", options: ["Its core will cool off and use less fuel.", "Its surface will become hotter and shrink.", "It will throw off huge amounts of gases.", "Its center will grow smaller and hotter."] },
+      { no: 6, passageId: "passage_1", prompt: "When the Sun becomes a red giant, what will conditions be like on Earth?", options: ["Its atmosphere will freeze and become solid.", "It will be enveloped in the expanding surface of the Sun.", "It will become too hot for life to exist.", "It will be nearly destroyed by nova explosions."] },
+      { no: 7, passageId: "passage_1", prompt: "As a white dwarf, the Sun will be", options: ["the same size as the planet Mercury", "thousands of times smaller than it is today", "around 35 million miles in diameter", "cold and dark"] },
+      { no: 8, passageId: "passage_1", prompt: "According to the passage, which of the following best describes the sequence of stages that the Sun will pass through?", options: ["Yellow dwarf, white dwarf, red giant, black giant", "Red giant, white dwarf, red dwarf, nova explosion", "Yellow dwarf, red giant, white dwarf, black dwarf", "White dwarf, red giant, black dwarf, yellow dwarf"] },
+      { no: 9, passageId: "passage_1", prompt: "The phrase \"throw off\" in line 17 is closest in meaning to", options: ["eject", "burn up", "convert", "let in"] },
+      { no: 10, passageId: "passage_1", prompt: "The word \"there\" in line 23 refers to", options: ["our own planet", "the outer surface of the Sun", "the core of a black dwarf", "the planet Mercury"] },
+      { no: 11, passageId: "passage_1", prompt: "Which of the following best describes the tone of the passage?", options: ["Alarmed", "Pessimistic", "Comic", "Objective"] },
 
       // Passage 2 (12–23)
-      { no: 12, passageId: "passage_2", prompt: "Why does the author most likely mention George Washington in the first paragraph?", options: ["He was President at the time the Erie Canal was built.", "He was involved in pioneering efforts to build canals.", "He successfully opened the first canal in the United States.", "He commissioned engineers to study the possibility of building the Erie Canal."], answer: "B" },
-      { no: 13, passageId: "passage_2", prompt: "The word \"feasibility\" in line 6 is closest in meaning to", options: ["profitability", "difficulty", "possibility", "capability"], answer: "C" },
-      { no: 14, passageId: "passage_2", prompt: "According to the passage, the Erie Canal connected the", options: ["Potomac and Ohio rivers", "Hudson River and Lake Erie", "Delaware and Potomac rivers", "Atlantic Ocean and the Hudson River"], answer: "B" },
-      { no: 15, passageId: "passage_2", prompt: "Which of the following is closest in meaning to the word \"comparatively\" in line 17?", options: ["Relatively", "Contrarily", "Incredibly", "Considerably"], answer: "A" },
-      { no: 16, passageId: "passage_2", prompt: "The phrase \"on-again-off-again\" in line 20 could be replaced by which of the following with the least change in meaning?", options: ["Intermittent", "Unsolicited", "Ineffectual", "Gradual"], answer: "A" },
-      { no: 17, passageId: "passage_2", prompt: "The completion of the Erie Canal was financed by", options: ["the state of New York", "private companies", "the federal government", "DeWitt Clinton"], answer: "A" },
-      { no: 18, passageId: "passage_2", prompt: "The actual cost of building the Erie Canal was", options: ["five million dollars", "less than had been estimated", "seven million dollars", "more than could be repaid"], answer: "C" },
-      { no: 19, passageId: "passage_2", prompt: "The word \"tolls\" in line 26 is closest in meaning to which of the following?", options: ["Jobs", "Grants", "Links", "Fees"], answer: "D" },
-      { no: 20, passageId: "passage_2", prompt: "Which of the following is NOT given in the fourth paragraph as an effect of the building of the Erie Canal?", options: ["It allowed the East Coast to trade with the Great Lakes area.", "It took water traffic away from the Mississippi River.", "It helped determine the outcome of the Civil War.", "It established Boston and Philadelphia as the most important centers of trade."], answer: "D" },
-      { no: 21, passageId: "passage_2", prompt: "What can be inferred about railroads in 1849 from the information in the last paragraph?", options: ["They were being planned but had not yet been built.", "They were seriously underdeveloped.", "They had begun to compete with the Erie Canal for traffic.", "They were weakened by the expansion of the canal."], answer: "C" },
-      { no: 22, passageId: "passage_2", prompt: "The word \"warranted\" in line 35 is closest in meaning to", options: ["guaranteed", "justified", "hastened", "prevented"], answer: "B" },
-      { no: 23, passageId: "passage_2", prompt: "At what point in the passage does the author focus on the beginning of construction of the Erie Canal?", options: ["Lines 3–5", "Lines 10–13", "Lines 16–18", "Lines 25–26"], answer: "C" },
+      { no: 12, passageId: "passage_2", prompt: "Why does the author most likely mention George Washington in the first paragraph?", options: ["He was President at the time the Erie Canal was built.", "He was involved in pioneering efforts to build canals.", "He successfully opened the first canal in the United States.", "He commissioned engineers to study the possibility of building the Erie Canal."] },
+      { no: 13, passageId: "passage_2", prompt: "The word \"feasibility\" in line 6 is closest in meaning to", options: ["profitability", "difficulty", "possibility", "capability"] },
+      { no: 14, passageId: "passage_2", prompt: "According to the passage, the Erie Canal connected the", options: ["Potomac and Ohio rivers", "Hudson River and Lake Erie", "Delaware and Potomac rivers", "Atlantic Ocean and the Hudson River"] },
+      { no: 15, passageId: "passage_2", prompt: "Which of the following is closest in meaning to the word \"comparatively\" in line 17?", options: ["Relatively", "Contrarily", "Incredibly", "Considerably"] },
+      { no: 16, passageId: "passage_2", prompt: "The phrase \"on-again-off-again\" in line 20 could be replaced by which of the following with the least change in meaning?", options: ["Intermittent", "Unsolicited", "Ineffectual", "Gradual"] },
+      { no: 17, passageId: "passage_2", prompt: "The completion of the Erie Canal was financed by", options: ["the state of New York", "private companies", "the federal government", "DeWitt Clinton"] },
+      { no: 18, passageId: "passage_2", prompt: "The actual cost of building the Erie Canal was", options: ["five million dollars", "less than had been estimated", "seven million dollars", "more than could be repaid"] },
+      { no: 19, passageId: "passage_2", prompt: "The word \"tolls\" in line 26 is closest in meaning to which of the following?", options: ["Jobs", "Grants", "Links", "Fees"] },
+      { no: 20, passageId: "passage_2", prompt: "Which of the following is NOT given in the fourth paragraph as an effect of the building of the Erie Canal?", options: ["It allowed the East Coast to trade with the Great Lakes area.", "It took water traffic away from the Mississippi River.", "It helped determine the outcome of the Civil War.", "It established Boston and Philadelphia as the most important centers of trade."] },
+      { no: 21, passageId: "passage_2", prompt: "What can be inferred about railroads in 1849 from the information in the last paragraph?", options: ["They were being planned but had not yet been built.", "They were seriously underdeveloped.", "They had begun to compete with the Erie Canal for traffic.", "They were weakened by the expansion of the canal."] },
+      { no: 22, passageId: "passage_2", prompt: "The word \"warranted\" in line 35 is closest in meaning to", options: ["guaranteed", "justified", "hastened", "prevented"] },
+      { no: 23, passageId: "passage_2", prompt: "At what point in the passage does the author focus on the beginning of construction of the Erie Canal?", options: ["Lines 3–5", "Lines 10–13", "Lines 16–18", "Lines 25–26"] },
 
       // Passage 3 (24–33)
-      { no: 24, passageId: "passage_3", prompt: "Which of the following is the main topic of the passage?", options: ["The vibrations produced by insects", "The mission of the U.S. Forest Service", "The effect of insects on trees", "The sounds made by distressed trees"], answer: "D" },
-      { no: 25, passageId: "passage_3", prompt: "The word \"them\" in line 4 refers to", options: ["trees", "scientists", "insects", "cries"], answer: "A" },
-      { no: 26, passageId: "passage_3", prompt: "The word \"parched\" in line 6 is closest in meaning to which of the following?", options: ["Burned", "Dehydrated", "Recovered", "Fallen"], answer: "B" },
-      { no: 27, passageId: "passage_3", prompt: "The word \"plight\" in line 8 is closest in meaning to", options: ["signal", "condition", "need", "agony"], answer: "B" },
-      { no: 28, passageId: "passage_3", prompt: "It can be inferred from the passage that the sounds produced by the trees", options: ["serve as a form of communication with other trees", "are the same no matter what type of tree produces them", "cannot be heard by the unaided human ear", "fall into the 1–20 kilohertz range"], answer: "C" },
-      { no: 29, passageId: "passage_3", prompt: "The word \"fractured\" in line 15 is closest in meaning to", options: ["long", "blocked", "hollow", "broken"], answer: "D" },
-      { no: 30, passageId: "passage_3", prompt: "Which of the following could be considered a cause of the trees' distress signals?", options: ["Torn roots", "Attacks by insects", "Experiments by scientists", "Lack of water"], answer: "D" },
-      { no: 31, passageId: "passage_3", prompt: "In line 17, the phrase \"pick up\" could best be replaced by which of the following?", options: ["Perceive", "Lift", "Transmit", "Attack"], answer: "A" },
-      { no: 32, passageId: "passage_3", prompt: "All of the following are mentioned as possible factors in drawing insects to weakened trees EXCEPT", options: ["thermal changes", "smells", "sounds", "changes in color"], answer: "D" },
-      { no: 33, passageId: "passage_3", prompt: "It can be inferred that, at the time the passage was written, research concerning the distress signals of trees", options: ["had been conducted many years earlier", "had been unproductive up to then", "was continuing", "was no longer sponsored by the government"], answer: "C" },
+      { no: 24, passageId: "passage_3", prompt: "Which of the following is the main topic of the passage?", options: ["The vibrations produced by insects", "The mission of the U.S. Forest Service", "The effect of insects on trees", "The sounds made by distressed trees"] },
+      { no: 25, passageId: "passage_3", prompt: "The word \"them\" in line 4 refers to", options: ["trees", "scientists", "insects", "cries"] },
+      { no: 26, passageId: "passage_3", prompt: "The word \"parched\" in line 6 is closest in meaning to which of the following?", options: ["Burned", "Dehydrated", "Recovered", "Fallen"] },
+      { no: 27, passageId: "passage_3", prompt: "The word \"plight\" in line 8 is closest in meaning to", options: ["signal", "condition", "need", "agony"] },
+      { no: 28, passageId: "passage_3", prompt: "It can be inferred from the passage that the sounds produced by the trees", options: ["serve as a form of communication with other trees", "are the same no matter what type of tree produces them", "cannot be heard by the unaided human ear", "fall into the 1–20 kilohertz range"] },
+      { no: 29, passageId: "passage_3", prompt: "The word \"fractured\" in line 15 is closest in meaning to", options: ["long", "blocked", "hollow", "broken"] },
+      { no: 30, passageId: "passage_3", prompt: "Which of the following could be considered a cause of the trees' distress signals?", options: ["Torn roots", "Attacks by insects", "Experiments by scientists", "Lack of water"] },
+      { no: 31, passageId: "passage_3", prompt: "In line 17, the phrase \"pick up\" could best be replaced by which of the following?", options: ["Perceive", "Lift", "Transmit", "Attack"] },
+      { no: 32, passageId: "passage_3", prompt: "All of the following are mentioned as possible factors in drawing insects to weakened trees EXCEPT", options: ["thermal changes", "smells", "sounds", "changes in color"] },
+      { no: 33, passageId: "passage_3", prompt: "It can be inferred that, at the time the passage was written, research concerning the distress signals of trees", options: ["had been conducted many years earlier", "had been unproductive up to then", "was continuing", "was no longer sponsored by the government"] },
 
       // Passage 4 (34–41)
-      { no: 34, passageId: "passage_4", prompt: "Which of the following best describes the organization of the passage?", options: ["A contrast is drawn between two concepts by means of examples.", "A general concept is introduced, examples are given, and a conclusion is offered.", "Two definitions of the same concept are compared.", "Two proposals are suggested and support for both is offered."], answer: "A" },
-      { no: 35, passageId: "passage_4", prompt: "According to the passage, the concepts of analogy and homology are", options: ["difficult to understand", "easier to understand through examples than through definitions", "impossible to explain", "simple to define but hard to apply"], answer: "B" },
-      { no: 36, passageId: "passage_4", prompt: "The word \"rigid\" in line 4 is closest in meaning to", options: ["inflexible", "ideal", "unnatural", "steep"], answer: "A" },
-      { no: 37, passageId: "passage_4", prompt: "According to the information provided in the passage, which of the following would most probably be considered analogous?", options: ["A shark's fin and a tiger's claws", "A man's arms and a bird's wings", "A monkey's tail and an elephant's tail", "A spider's legs and a horse's legs"], answer: "D" },
-      { no: 38, passageId: "passage_4", prompt: "According to the passage, one way in which homologous organs differ from analogous organs is that they", options: ["are genetically related", "are only found in highly developed animals", "perform the same general functions", "come from different embryological structures"], answer: "A" },
-      { no: 39, passageId: "passage_4", prompt: "As used throughout the passage, the term \"structures\" most nearly means", options: ["buildings", "features of an animal's anatomy", "organizational principles", "units of grammar"], answer: "B" },
-      { no: 40, passageId: "passage_4", prompt: "The word \"sense\" in line 13 is closest in meaning to", options: ["feeling", "logic", "meaning", "perception"], answer: "C" },
-      { no: 41, passageId: "passage_4", prompt: "Where in the passage does the author first focus his discussion on the concept of homology?", options: ["Lines 2–4", "Lines 6–8", "Lines 9–11", "Lines 13–14"], answer: "C" },
+      { no: 34, passageId: "passage_4", prompt: "Which of the following best describes the organization of the passage?", options: ["A contrast is drawn between two concepts by means of examples.", "A general concept is introduced, examples are given, and a conclusion is offered.", "Two definitions of the same concept are compared.", "Two proposals are suggested and support for both is offered."] },
+      { no: 35, passageId: "passage_4", prompt: "According to the passage, the concepts of analogy and homology are", options: ["difficult to understand", "easier to understand through examples than through definitions", "impossible to explain", "simple to define but hard to apply"] },
+      { no: 36, passageId: "passage_4", prompt: "The word \"rigid\" in line 4 is closest in meaning to", options: ["inflexible", "ideal", "unnatural", "steep"] },
+      { no: 37, passageId: "passage_4", prompt: "According to the information provided in the passage, which of the following would most probably be considered analogous?", options: ["A shark's fin and a tiger's claws", "A man's arms and a bird's wings", "A monkey's tail and an elephant's tail", "A spider's legs and a horse's legs"] },
+      { no: 38, passageId: "passage_4", prompt: "According to the passage, one way in which homologous organs differ from analogous organs is that they", options: ["are genetically related", "are only found in highly developed animals", "perform the same general functions", "come from different embryological structures"] },
+      { no: 39, passageId: "passage_4", prompt: "As used throughout the passage, the term \"structures\" most nearly means", options: ["buildings", "features of an animal's anatomy", "organizational principles", "units of grammar"] },
+      { no: 40, passageId: "passage_4", prompt: "The word \"sense\" in line 13 is closest in meaning to", options: ["feeling", "logic", "meaning", "perception"] },
+      { no: 41, passageId: "passage_4", prompt: "Where in the passage does the author first focus his discussion on the concept of homology?", options: ["Lines 2–4", "Lines 6–8", "Lines 9–11", "Lines 13–14"] },
 
       // Passage 5 (42–50)
-      { no: 42, passageId: "passage_5", prompt: "The author's main purpose in writing this passage is to", options: ["criticize the factory system of the 1930's", "analyze an important film", "explain Chaplin's style of acting", "discuss how film reveals the benefits of technology"], answer: "B" },
-      { no: 43, passageId: "passage_5", prompt: "According to the passage, Chaplin got the idea for the film Modern Times from", options: ["a newspaper article", "a scene in a movie", "a job he had once held", "a conversation with a reporter"], answer: "D" },
-      { no: 44, passageId: "passage_5", prompt: "The word \"abruptly\" in line 10 is closest in meaning to", options: ["suddenly", "mysteriously", "finally", "predictably"], answer: "A" },
-      { no: 45, passageId: "passage_5", prompt: "It can be inferred from the passage that two-thirds of the film Modern Times", options: ["is completely unforgettable", "takes place outside a factory", "is more critical than the other third", "entertains the audience more than the other third"], answer: "B" },
-      { no: 46, passageId: "passage_5", prompt: "Which of the following could best replace the phrase \"losing his mind\" in lines 19–20?", options: ["Getting fired", "Doing his job", "Going insane", "Falling behind"], answer: "C" },
-      { no: 47, passageId: "passage_5", prompt: "The word \"This\" in line 24 refers to which of the following?", options: ["The machine", "The food", "The assembly line", "The scene"], answer: "D" },
-      { no: 48, passageId: "passage_5", prompt: "According to the passage, the purpose of the scene involving the feeding machine is to show people's", options: ["ingenuity", "adaptability", "helplessness", "independence"], answer: "C" },
-      { no: 49, passageId: "passage_5", prompt: "The word \"utter\" in line 25 is closest in meaning to which of the following?", options: ["Notable", "Complete", "Regrettable", "Necessary"], answer: "B" },
-      { no: 50, passageId: "passage_5", prompt: "The author would probably be LEAST likely to use which of the following words to describe the film Modern Times?", options: ["Revolutionary", "Entertaining", "Memorable", "Satirical"], answer: "A" }
+      { no: 42, passageId: "passage_5", prompt: "The author's main purpose in writing this passage is to", options: ["criticize the factory system of the 1930's", "analyze an important film", "explain Chaplin's style of acting", "discuss how film reveals the benefits of technology"] },
+      { no: 43, passageId: "passage_5", prompt: "According to the passage, Chaplin got the idea for the film Modern Times from", options: ["a newspaper article", "a scene in a movie", "a job he had once held", "a conversation with a reporter"] },
+      { no: 44, passageId: "passage_5", prompt: "The word \"abruptly\" in line 10 is closest in meaning to", options: ["suddenly", "mysteriously", "finally", "predictably"] },
+      { no: 45, passageId: "passage_5", prompt: "It can be inferred from the passage that two-thirds of the film Modern Times", options: ["is completely unforgettable", "takes place outside a factory", "is more critical than the other third", "entertains the audience more than the other third"] },
+      { no: 46, passageId: "passage_5", prompt: "Which of the following could best replace the phrase \"losing his mind\" in lines 19–20?", options: ["Getting fired", "Doing his job", "Going insane", "Falling behind"] },
+      { no: 47, passageId: "passage_5", prompt: "The word \"This\" in line 24 refers to which of the following?", options: ["The machine", "The food", "The assembly line", "The scene"] },
+      { no: 48, passageId: "passage_5", prompt: "According to the passage, the purpose of the scene involving the feeding machine is to show people's", options: ["ingenuity", "adaptability", "helplessness", "independence"] },
+      { no: 49, passageId: "passage_5", prompt: "The word \"utter\" in line 25 is closest in meaning to which of the following?", options: ["Notable", "Complete", "Regrettable", "Necessary"] },
+      { no: 50, passageId: "passage_5", prompt: "The author would probably be LEAST likely to use which of the following words to describe the film Modern Times?", options: ["Revolutionary", "Entertaining", "Memorable", "Satirical"] }
     ]
   }
 };
-
-/**
- * Menghitung skor konversi standar Institutional TOEFL® PBT (310 - 677)
- */
-function calculateTOEFLScores(rawL, rawS, rawR) {
-  const listeningScale = [
-    24,25,26,27,28,29,30,31,32,32,
-    33,35,37,37,38,41,41,42,43,44,
-    45,45,46,47,47,48,48,49,49,50,
-    51,51,52,52,53,54,54,55,56,57,
-    57,58,59,60,61,62,63,65,66,67,68
-  ];
-  const structureScale = [
-    20,20,21,22,23,25,26,27,29,31,
-    33,35,36,37,38,40,40,41,42,43,
-    44,45,46,47,48,49,50,51,52,53,
-    54,55,56,57,58,60,61,63,65,67,68
-  ];
-  const readingScale = [
-    21,22,23,23,24,25,26,27,28,28,
-    29,30,31,32,34,35,36,37,38,39,
-    40,41,42,43,43,44,45,46,46,47,
-    48,48,49,50,51,52,52,53,54,54,
-    55,56,57,58,59,60,61,63,65,66,67
-  ];
-
-  const listening = listeningScale[Math.min(50, Math.max(0, rawL))];
-  const structure = structureScale[Math.min(40, Math.max(0, rawS))];
-  const reading   = readingScale[Math.min(50, Math.max(0, rawR))];
-  const total     = Math.round(((listening + structure + reading) * 10) / 3);
-
-  return { listening, structure, reading, total };
-}
